@@ -185,32 +185,45 @@ uint8_t check_collisions(gamestate_t *state) {
 }
 
 PixelList *create_pixel_lists() {
+  static PixelList lists[5];
+  size_t current_count = 0;
   // create floor
   static Pixel floor_pixels[GROUND_THICKNESS * SCREEN_W];
   PixelList floor = {.pixels = floor_pixels, .count = 0, .capacity = sizeof(floor_pixels) / sizeof(floor_pixels[0])};
   Point vertices[4] = {(Point){0, 0}, (Point){SCREEN_W, 0}, (Point){SCREEN_W, GROUND_THICKNESS}, (Point){0, GROUND_THICKNESS}};
   draw_polygon_vertices(&floor, vertices, 4, WHITE, 0, 1, 0); 
+  lists[current_count] = floor;
+  current_count++;
   
   // create standing bear
   static Pixel bear_pixels_standing[BEAR_WIDTH * BEAR_STANDING_HEIGHT];
   PixelList bear_standing = {.pixels = bear_pixels_standing, .count = 0, .capacity = sizeof(bear_pixels_standing) / sizeof(bear_pixels_standing[0])};
   draw_bitmap(&bear_standing, &BEAR_STANDING, (Point){0, 0}, WHITE, 1);
+  lists[current_count] = bear_standing;
+  current_count++;
 
   // create crouching bear
   static Pixel bear_pixels_crouching[BEAR_DUCKING_HEIGHT * BEAR_WIDTH];
   PixelList bear_crouching = {.pixels = bear_pixels_crouching, .count = 0, .capacity = sizeof(bear_pixels_crouching) / sizeof(bear_pixels_crouching[0])};
   draw_bitmap(&bear_crouching, &BEAR_CROUCHING, (Point){0, 0}, WHITE, 1);
+  lists[current_count] = bear_crouching;
+  current_count++;
 
   // create beehive
   static Pixel obstacle_pixels_beehive[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
   PixelList obstacle_beehive = (PixelList){.pixels = obstacle_pixels_beehive, .count = 0, .capacity = sizeof(obstacle_pixels_beehive) / sizeof(obstacle_pixels_beehive[0])};
   draw_bitmap(&obstacle_beehive, &BEEHIVE, (Point){0, 0}, WHITE, 1);
+  lists[current_count] = obstacle_beehive;
+  current_count++;
   
   // create bee
   static Pixel obstacle_pixels_bee[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
   PixelList obstacle_bee = (PixelList){.pixels = obstacle_pixels_bee, .count = 0, .capacity = sizeof(obstacle_pixels_bee) / sizeof(obstacle_pixels_bee[0])};
   draw_bitmap(&obstacle_bee, &BEE, (Point){0, 0}, WHITE, 1);
+  lists[current_count] = obstacle_bee;
+  current_count++;
   
+  return lists;
 }
 
 void render_game(gamestate_t *state) {
