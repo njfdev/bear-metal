@@ -9,12 +9,13 @@
 #include "timer.h"
 #include "alloc.h"
 #include "sprites.h"
+#include "polygon.h"
 
 const uint32_t LOOP_FREQUENCY = 60;
 
-enum {BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_DUCKING_HEIGHT = 25, BEAR_DUCKING_VELOCITY = -600};
+enum {BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_DUCKING_HEIGHT = 24, BEAR_DUCKING_VELOCITY = -600};
 
-enum {OBSTACLE_WIDTH = 30, OBSTACLE_HEIGHT = 30, OBSTACLE_Y_INC = 35, BEE_RATIO = 1};
+enum {OBSTACLE_WIDTH = 32, OBSTACLE_HEIGHT = 32, OBSTACLE_Y_INC = 35, BEE_RATIO = 1};
 
 enum {OBSTACLE_SPAWN_MIN_MILLIS = 500, OBSTACLE_SPAWN_MAX_MILLIS = 1200};
 
@@ -34,10 +35,6 @@ void gameloop(FrameBuffer *fb) {
 
   uint32_t last_millis = millis();
   while (1) {
-    if (state.phase != EndScreen) {
-      clear_screen(fb, background);
-    }
-
     if (state.phase == Game) {
       game_tick(&state);
     } else {
@@ -187,58 +184,61 @@ uint8_t check_collisions(gamestate_t *state) {
   return 0;
 }
 
-void render_game(gamestate_t *state) {
-  // define PixelLists for each element
-  int item_count = 4 + state->obstacles_count; // 4 items always plus the obstacles
+PixelList *create_pixel_lists() {
+  // create floor
   static Pixel floor_pixels[GROUND_THICKNESS * SCREEN_W];
-  static Pixel bear_pixels[BEAR_WIDTH * BEAR_STANDING_HEIGHT];
   PixelList floor = {.pixels = floor_pixels, .count = 0, .capacity = sizeof(floor_pixels) / sizeof(floor_pixels[0])};
-  PixelList bear = {.pixels = bear_pixels, .count = 0, .capacity = sizeof(bear_pixels) / sizeof(bear_pixels[0])};
-  DrawItem items[item_count];
+  Point vertices[4] = {(Point){0, 0}, (Point){SCREEN_W, 0}, (Point){SCREEN_W, GROUND_THICKNESS}, (Point){0, GROUND_THICKNESS}};
+  draw_polygon_vertices(&floor, vertices, 4, WHITE, 0, 1, 0); 
+  
+  // create standing bear
+  static Pixel bear_pixels_standing[BEAR_WIDTH * BEAR_STANDING_HEIGHT];
+  PixelList bear_standing = {.pixels = bear_pixels_standing, .count = 0, .capacity = sizeof(bear_pixels_standing) / sizeof(bear_pixels_standing[0])};
+  draw_bitmap(&bear_standing, &BEAR_STANDING, (Point){0, 0}, WHITE, 1);
 
-  // render floor
-  draw_line(&floor, (Point){0, GROUND_Y+GROUND_THICKNESS-1}, (Point){state->fb->width, GROUND_Y+GROUND_THICKNESS-1}, WHITE, 0, GROUND_THICKNESS);
-  items[0] = (DrawItem){.shape = &floor, .origin = (Point){0, 0}};
+  // create crouching bear
+  static Pixel bear_pixels_crouching[BEAR_DUCKING_HEIGHT * BEAR_WIDTH];
+  PixelList bear_crouching = {.pixels = bear_pixels_crouching, .count = 0, .capacity = sizeof(bear_pixels_crouching) / sizeof(bear_pixels_crouching[0])};
+  draw_bitmap(&bear_crouching, &BEAR_CROUCHING, (Point){0, 0}, WHITE, 1);
 
-  // render bear
-  draw_bitmap(&bear, &BEAR_STANDING, (Point){BEAR_X, GROUND_Y - GROUND_THICKNESS - BEAR_STANDING_HEIGHT}, WHITE, 1);
-  items[1] = (DrawItem){.shape = &bear, .origin = (Point){0, 0}};  
+  // create beehive
+  static Pixel obstacle_pixels_beehive[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
+  PixelList obstacle_beehive = (PixelList){.pixels = obstacle_pixels_beehive, .count = 0, .capacity = sizeof(obstacle_pixels_beehive) / sizeof(obstacle_pixels_beehive[0])};
+  draw_bitmap(&obstacle_beehive, &BEEHIVE, (Point){0, 0}, WHITE, 1);
+  
+  // create bee
+  static Pixel obstacle_pixels_bee[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
+  PixelList obstacle_bee = (PixelList){.pixels = obstacle_pixels_bee, .count = 0, .capacity = sizeof(obstacle_pixels_bee) / sizeof(obstacle_pixels_bee[0])};
+  draw_bitmap(&obstacle_bee, &BEE, (Point){0, 0}, WHITE, 1);
+  
+}
+
+void render_game(gamestate_t *state) {
+  DrawItem items[1 + 1 + 1 + 1 + state->obstacles_count]; // character, floor, score, title text, and obstacles
+  size_t drawn_items = 0;
 
   // render score
   char score_string[19] = "Score: ";
   uint_to_string(state->score, score_string+7, 11);
   static Pixel score_pixels[FONT_HEIGHT * FONT_WIDTH * 19];
   PixelList score = {.pixels = score_pixels, .count = 0, .capacity = sizeof(score_pixels) / sizeof(score_pixels[0])};
-  draw_text(&score, score_string, (Point){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y+30}, WHITE, 1);
-  items[2] = (DrawItem){.shape = &score, .origin = (Point){0, 0}};  
+  draw_text(&score, score_string, (Point){0, 0}, WHITE, 1);
+  items[drawn_items] = (DrawItem){.shape = &score, .origin = (Point){SCREEN_W / 2 - 50, 100}}; 
+  drawn_items++; 
 
   // render phase specific text
   static Pixel message_text_pixels[4096];
   PixelList message_text = {.pixels = message_text_pixels, .count = 0, .capacity = 4096};
   if (state->phase == Title) {  
-    draw_text(&message_text, "Press up arrow to start!", (Point){80, 300}, WHITE, 2);
+    draw_text(&message_text, "Press up arrow to start!", (Point){0, 0}, WHITE, 2);
   } if (state->phase == EndScreen) {	
-    draw_text(&message_text, "Game Over!", (Point){80, 300}, WHITE, 2);
+    draw_text(&message_text, "Game Over!", (Point){0, 0}, WHITE, 2);
   }
-  items[3] = (DrawItem){.shape = &message_text, .origin = (Point){0, 0}};
-
-  // render all obstacles
-  static Pixel obstacle_pixels[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
-  PixelList obstacle = (PixelList){.shape = obstacle_pixels, .origin = (Point){0, 0}};
-  for (int i = 0; i < state->obstacles_count; i++) {    
-    obstacle_state_t* obs = state->obstacles[i];
-
-    uint32_t left = obs->x-(OBSTACLE_WIDTH/2.0);
-    uint32_t right = obs->x+(OBSTACLE_WIDTH/2.0);
-    uint32_t top = GROUND_Y-OBSTACLE_HEIGHT-obstacle_y(obs->type);
-    uint32_t bottom = GROUND_Y-obstacle_y(obs->type);
-
-    Point corners[4] = {(Point){left, bottom}, (Point){right, bottom}, (Point){right, top}, (Point){left, top}};
-    fill_quad(&floor, corners, WHITE, 0); // TODO: Create new pixellist
-  }
+  items[drawn_items] = (DrawItem){.shape = &message_text, .origin = (Point){80, 300}};
+  drawn_items++;
 
   // now render the whole scene
-  draw_scene(state->fb, BLACK, items, item_count);
+  draw_scene(state->fb, BLACK, items, drawn_items);
 }
 
 uint32_t obstacle_y(obstacle_type_t type) {
