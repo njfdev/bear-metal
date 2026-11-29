@@ -165,20 +165,21 @@ void remove_obstacle(gamestate_t *state, uint32_t index) {
   for (int j = index+1; j < state->obstacles_count; j++) {
     state->obstacles[j-1] = state->obstacles[j];
   }
-  state->obstacles[state->obstacles_count] = 0;
-  
+
   state->obstacles_count -= 1;
+  state->obstacles[state->obstacles_count] = 0;  
 }
 
 uint8_t check_collisions(gamestate_t *state) {
+  float bear_bottom = state->bear_y;
+  float bear_top = state->bear_y + state->bear_height;
   for (int i = 0; i < state->obstacles_count; i++) {
     obstacle_state_t* obs = state->obstacles[i];
-
+    float obs_bottom = obstacle_y(obs->type);
+    float obs_top = obs_bottom + OBSTACLE_HEIGHT; 
     // check if x and y align
-    if (
-      abs(BEAR_X-obs->x) < (BEAR_WIDTH/2.0)+(OBSTACLE_WIDTH/2.0)
-      && abs(state->bear_y-obstacle_y(obs->type)) < (state->bear_height/2.0)+(OBSTACLE_HEIGHT/2.0)
-    ) {
+    if (abs(BEAR_X - obs->x) < (BEAR_WIDTH + OBSTACLE_WIDTH) / 2.0f &&
+        bear_bottom < obs_top && obs_bottom < bear_top) {
       return 1;
     }
   }
@@ -193,7 +194,7 @@ sprites_t *create_pixel_lists() {
   static Pixel floor_pixels[GROUND_THICKNESS * SCREEN_W];
   PixelList floor = {.pixels = floor_pixels, .count = 0, .capacity = sizeof(floor_pixels) / sizeof(floor_pixels[0])};
   Point vertices[4] = {(Point){0, 0}, (Point){SCREEN_W, 0}, (Point){SCREEN_W, GROUND_THICKNESS}, (Point){0, GROUND_THICKNESS}};
-  draw_polygon_vertices(&floor, vertices, 4, WHITE, 0, 1, 0); 
+  fill_quad(&floor, vertices, WHITE, 0); 
   lists[current_count] = floor;
   current_count++;
   
@@ -240,7 +241,7 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   static Pixel score_pixels[FONT_HEIGHT * FONT_WIDTH * 19];
   PixelList score = {.pixels = score_pixels, .count = 0, .capacity = sizeof(score_pixels) / sizeof(score_pixels[0])};
   draw_text(&score, score_string, (Point){0, 0}, WHITE, 1);
-  items[drawn_items] = (DrawItem){.shape = &score, .origin = (Point){SCREEN_W / 2 - 50, 100}}; 
+  items[drawn_items] = (DrawItem){.shape = &score, .origin = (Point){SCREEN_W / 2 - 50, 50}}; 
   drawn_items++; 
 
   // render phase specific text
@@ -249,16 +250,16 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   if (state->phase == Title) {  
     draw_text(&message_text, "Press up arrow to start!", (Point){0, 0}, WHITE, 2);
   } if (state->phase == EndScreen) {	
-    draw_text(&message_text, "Game Over!", (Point){0, 0}, WHITE, 2);
+    draw_text(&message_text, "Game Over!", (Point){80, 0}, WHITE, 2);
   }
   items[drawn_items] = (DrawItem){.shape = &message_text, .origin = (Point){80, 300}};
   drawn_items++;
 
   // draw the bear
   if (state->bear_height == BEAR_DUCKING_HEIGHT) {
-    items[drawn_items] = (DrawItem){.shape = sprites->bear_standing, .origin = (Point){200, state->bear_y}};
+    items[drawn_items] = (DrawItem){.shape = sprites->bear_ducking, .origin = (Point){80, GROUND_Y - state->bear_y - state->bear_height}};
   } else {
-    items[drawn_items] = (DrawItem){.shape = sprites->bear_ducking, .origin = (Point){200, state->bear_y}};
+    items[drawn_items] = (DrawItem){.shape = sprites->bear_standing, .origin = (Point){80, GROUND_Y - state->bear_y - state->bear_height}};
   }  
   drawn_items++;
 
@@ -268,6 +269,9 @@ void render_game(gamestate_t *state, sprites_t *sprites){
 
   // draw obstacles
   for (int i = 0; i < state->obstacles_count; i++) {
+    const obstacle_state_t *obs = state->obstacles[i];
+    items[drawn_items] = (DrawItem){.shape = obs->type == Hive ? sprites->beehive : sprites->bee, .origin = (Point){(int32_t)(obs->x - OBSTACLE_WIDTH / 2.0f), GROUND_Y - OBSTACLE_HEIGHT - (int32_t)obstacle_y(obs->type)}};
+    drawn_items++;
   }
 
   // now render the whole scene
