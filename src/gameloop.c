@@ -257,9 +257,9 @@ void render_game(gamestate_t *state, sprites_t *sprites){
 
   // draw the bear
   if (state->bear_height == BEAR_DUCKING_HEIGHT) {
-    items[drawn_items] = (DrawItem){.shape = sprites->bear_ducking, .origin = (Point){80, GROUND_Y - state->bear_y - state->bear_height}};
+    items[drawn_items] = (DrawItem){.shape = sprites->bear_ducking, .origin = (Point){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y - state->bear_y - state->bear_height}};
   } else {
-    items[drawn_items] = (DrawItem){.shape = sprites->bear_standing, .origin = (Point){80, GROUND_Y - state->bear_y - state->bear_height}};
+    items[drawn_items] = (DrawItem){.shape = sprites->bear_standing, .origin = (Point){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y - state->bear_y - state->bear_height}};
   }  
   drawn_items++;
 
