@@ -42,6 +42,16 @@ typedef struct {
   obstacle_state_t** obstacles;
 } gamestate_t;
 
+typedef struct {
+	PixelList *bear_standing;
+	PixelList *bear_ducking;
+	
+	PixelList *floor;
+		
+	PixelList *beehive;
+	PixelList *bee;
+} sprites_t;
+
 /*
  * Runs the Bear Metal game. Never returns.
  *
@@ -61,7 +71,7 @@ void title_tick(gamestate_t *state);
  *
  * @param state pointer to current game state
 */
-void game_tick(gamestate_t *state);
+void game_tick(gamestate_t *state, sprites_t *sprites);
 
 void endscreen_tick(gamestate_t *state);
 
@@ -73,7 +83,8 @@ void endscreen_tick(gamestate_t *state);
 */
 void reset_game_state(gamestate_t *state);
 
-void render_game(gamestate_t *state);
+sprites_t *create_pixel_lists();
+void render_game(gamestate_t *state, sprites_t *sprites);
 void add_obstacle(gamestate_t *state, obstacle_state_t obs_state);
 void remove_obstacle(gamestate_t *state, uint32_t index);
 uint8_t check_collisions(gamestate_t *state);

@@ -33,12 +33,14 @@ void gameloop(FrameBuffer *fb) {
   gamestate_t state = {.fb = fb};
   reset_game_state(&state);
 
+  sprites_t *sprites = create_pixel_lists();
+
   uint32_t last_millis = millis();
   while (1) {
     if (state.phase == Game) {
-      game_tick(&state);
+      game_tick(&state, sprites);
     } else {
-      render_game(&state);
+      render_game(&state, sprites);
     }
 
     if (check_pressed(Enter) && state.phase != Title) {
@@ -59,7 +61,7 @@ void gameloop(FrameBuffer *fb) {
   }
 }
 
-void game_tick(gamestate_t *state) {
+void game_tick(gamestate_t *state, sprites_t *sprites) {
   // generate obstacle if necessary
   if (state->next_obstacle_millis < millis()) {
     float type_rng = random_next(&state->rng_state);
@@ -117,7 +119,7 @@ void game_tick(gamestate_t *state) {
     state->phase = EndScreen;
   }
 
-  render_game(state);
+  render_game(state, sprites);
 }
 
 void reset_game_state(gamestate_t *state) {
@@ -184,7 +186,7 @@ uint8_t check_collisions(gamestate_t *state) {
   return 0;
 }
 
-PixelList *create_pixel_lists() {
+sprites_t *create_pixel_lists() {
   static PixelList lists[5];
   size_t current_count = 0;
   // create floor
@@ -223,10 +225,12 @@ PixelList *create_pixel_lists() {
   lists[current_count] = obstacle_bee;
   current_count++;
   
-  return lists;
+  static sprites_t sprites;
+  sprites = (sprites_t){.floor = &lists[0], .bear_standing = &lists[1], .bear_ducking = &lists[2], .beehive = &lists[3], .bee = &lists[4]};
+  return &sprites;
 }
 
-void render_game(gamestate_t *state) {
+void render_game(gamestate_t *state, sprites_t *sprites){
   DrawItem items[1 + 1 + 1 + 1 + state->obstacles_count]; // character, floor, score, title text, and obstacles
   size_t drawn_items = 0;
 
@@ -249,6 +253,22 @@ void render_game(gamestate_t *state) {
   }
   items[drawn_items] = (DrawItem){.shape = &message_text, .origin = (Point){80, 300}};
   drawn_items++;
+
+  // draw the bear
+  if (state->bear_height == BEAR_DUCKING_HEIGHT) {
+    items[drawn_items] = (DrawItem){.shape = sprites->bear_standing, .origin = (Point){200, state->bear_y}};
+  } else {
+    items[drawn_items] = (DrawItem){.shape = sprites->bear_ducking, .origin = (Point){200, state->bear_y}};
+  }  
+  drawn_items++;
+
+  // draw the floor
+  items[drawn_items] = (DrawItem){.shape = sprites->floor, .origin = (Point){0, GROUND_Y}};
+  drawn_items++;
+
+  // draw obstacles
+  for (int i = 0; i < state->obstacles_count; i++) {
+  }
 
   // now render the whole scene
   draw_scene(state->fb, BLACK, items, drawn_items);
