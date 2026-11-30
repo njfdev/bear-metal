@@ -250,7 +250,7 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   if (state->phase == Title) {  
     draw_text(&message_text, "Press up arrow to start!", (Point){0, 0}, WHITE, 2);
   } if (state->phase == EndScreen) {	
-    draw_text(&message_text, "Game Over!", (Point){80, 0}, WHITE, 2);
+    draw_text(&message_text, "Game Over!", (Point){145, 0}, WHITE, 2);
   }
   items[drawn_items] = (DrawItem){.shape = &message_text, .origin = (Point){80, 300}};
   drawn_items++;
