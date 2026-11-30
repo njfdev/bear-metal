@@ -11,7 +11,7 @@
 #include "sprites.h"
 #include "polygon.h"
 
-const uint32_t LOOP_FREQUENCY = 60;
+const uint32_t LOOP_FREQUENCY = 120;
 
 enum {BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_DUCKING_HEIGHT = 24, BEAR_DUCKING_VELOCITY = -600};
 
@@ -68,7 +68,7 @@ void game_tick(gamestate_t *state, sprites_t *sprites) {
     float true_bee_ratio = BEE_RATIO / 2.0; // we store as int so it can go in enum, so scale down here
     add_obstacle(state, (obstacle_state_t) {
       .type = type_rng > true_bee_ratio ? Hive : type_rng > true_bee_ratio/2.0 ? Bee : HighBee,
-      .x = state->fb->width-OBSTACLE_WIDTH
+      .x = state->fb->width
     });
     state->next_obstacle_millis = millis()+(random_next(&state->rng_state)*(OBSTACLE_SPAWN_MAX_MILLIS-OBSTACLE_SPAWN_MIN_MILLIS))+OBSTACLE_SPAWN_MIN_MILLIS;
   }
@@ -84,7 +84,7 @@ void game_tick(gamestate_t *state, sprites_t *sprites) {
     obs->x -= state->bear_velocity_x*state->dt;
 
     // if obstacle done, remove if and shift everything else down by 1
-    if (obs->x < OBSTACLE_WIDTH/2.0) {
+    if (obs->x < -OBSTACLE_WIDTH/2.0) {
       remove_obstacle(state, i);
 
       i--;
