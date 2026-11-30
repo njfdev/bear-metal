@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 
+__attribute__((__no_caller_saved_registers__))
 static inline void outb(uint8_t value, uint16_t port) {
   asm volatile ("outb %0, %1"
     :
@@ -11,6 +12,7 @@ static inline void outb(uint8_t value, uint16_t port) {
   );
 }
 
+__attribute__((__no_caller_saved_registers__))
 static inline uint8_t inb(uint16_t port) {
   uint8_t val;
   asm volatile ("inb %1, %0"
