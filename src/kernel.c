@@ -45,17 +45,34 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 
 	// set the background to be gray
 	clear_screen(&fb, background);
-	// draw_polygon_center(&pixels, (Point){200, 200}, 4, 80, SHAMROCK, 1, 0, 0);
+	static Pixel polygon[8192];
+	PixelList polygon_list = {.pixels = polygon, .count = 0, .capacity = 8192};
+	draw_polygon_center(&polygon_list, (Point){200, 200}, 4, 80, SHAMROCK, 1, 0, 0);
 	// draw some example text
-	// draw_text(&pixels, "Hello World", (Point){20, 20}, WHITE, 1);
+	static Pixel text[8192];
+	PixelList text_list = {.pixels = text, .count = 0, .capacity = 8192};
+	draw_text(&text_list, "Hello World", (Point){20, 20}, WHITE, 2);
 	// draw a line
-	// draw_line(&pixels, (Point){200, 260}, (Point){300, 220}, OCRE, 0, 5); 
+	static Pixel line[8192];
+	PixelList line_list = {.pixels = line, .count = 0, .capacity = 8192};
+	draw_line(&line_list, (Point){200, 260}, (Point){300, 220}, OCRE, 0, 5); 
 	// draw a quad
-	// Point corners[4] = {(Point){50, 50}, (Point){110, 50}, (Point){120, 140}, (Point){40, 130}};
-	// fill_quad(&pixels, corners, RED, 0);
+	static Pixel quad[8192];
+	PixelList quad_list = {.pixels = quad, .count = 0, .capacity = 8192};
+	Point corners[4] = {(Point){50, 50}, (Point){110, 50}, (Point){120, 140}, (Point){40, 130}};
+	fill_quad(&quad_list, corners, RED, 0);
 	// draw a circle
-	// draw_circle(&pixels, (Point){250, 250}, 50, BURPLE, 5, 0);
+	static Pixel circle[8192];
+	PixelList circle_list = {.pixels = circle, .count = 0, .capacity = 8192};
+	draw_circle(&circle_list, (Point){250, 250}, 50, BURPLE, 5, 0);
 
+	DrawItem items[5];
+	items[0] = (DrawItem){.shape = &polygon_list, .origin = (Point){0, 125}};
+	items[1] = (DrawItem){.shape = &text_list, .origin = (Point){0, 0}};
+	items[2] = (DrawItem){.shape = &line_list, .origin = (Point){0, -75}};
+	items[3] = (DrawItem){.shape = &quad_list, .origin = (Point){0, 100}};
+	items[4] = (DrawItem){.shape = &circle_list, .origin = (Point){150, 0}};
+	draw_scene(&fb, BLACK, items, 5); 
 	int count = 0;
 
 	int i = 0;
