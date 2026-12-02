@@ -40,7 +40,7 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 		.alpha_shift = 24
 	};
 
-	// gameloop(&fb);
+	gameloop(&fb);
 
 	Color background = {20, 20, 20, 0};
 
