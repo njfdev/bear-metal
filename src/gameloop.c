@@ -191,37 +191,49 @@ sprites_t *create_pixel_lists() {
   static PixelList lists[5];
   size_t current_count = 0;
   // create floor
-  static Pixel floor_pixels[GROUND_THICKNESS * SCREEN_W];
-  PixelList floor = {.pixels = floor_pixels, .count = 0, .capacity = sizeof(floor_pixels) / sizeof(floor_pixels[0])};
+  Pixel *floor_pixels = malloc(sizeof(Pixel));
+  if (floor_pixels == NULL) {
+    return NULL;
+  }
+  PixelList floor = {.pixels = floor_pixels, .count = 0, .capacity = 1};
   Point vertices[4] = {(Point){0, 0}, (Point){SCREEN_W, 0}, (Point){SCREEN_W, GROUND_THICKNESS}, (Point){0, GROUND_THICKNESS}};
   fill_quad(&floor, vertices, WHITE, 0); 
   lists[current_count] = floor;
   current_count++;
   
   // create standing bear
-  static Pixel bear_pixels_standing[BEAR_WIDTH * BEAR_STANDING_HEIGHT];
-  PixelList bear_standing = {.pixels = bear_pixels_standing, .count = 0, .capacity = sizeof(bear_pixels_standing) / sizeof(bear_pixels_standing[0])};
+  Pixel *bear_pixels_standing = malloc(sizeof(Pixel));
+  if (bear_pixels_standing == NULL) {
+    return NULL;
+  }
+  PixelList bear_standing = {.pixels = bear_pixels_standing, .count = 0, .capacity = 1};
   draw_bitmap(&bear_standing, &BEAR_STANDING, (Point){0, 0}, WHITE, 1);
   lists[current_count] = bear_standing;
   current_count++;
 
   // create crouching bear
-  static Pixel bear_pixels_crouching[BEAR_DUCKING_HEIGHT * BEAR_WIDTH];
-  PixelList bear_crouching = {.pixels = bear_pixels_crouching, .count = 0, .capacity = sizeof(bear_pixels_crouching) / sizeof(bear_pixels_crouching[0])};
+  Pixel *bear_pixels_crouching = malloc(sizeof(Pixel));
+  if (bear_pixels_crouching == NULL) {
+    return NULL;
+  }
+  PixelList bear_crouching = {.pixels = bear_pixels_crouching, .count = 0, .capacity = 1};
   draw_bitmap(&bear_crouching, &BEAR_CROUCHING, (Point){0, 0}, WHITE, 1);
   lists[current_count] = bear_crouching;
   current_count++;
 
   // create beehive
-  static Pixel obstacle_pixels_beehive[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
-  PixelList obstacle_beehive = (PixelList){.pixels = obstacle_pixels_beehive, .count = 0, .capacity = sizeof(obstacle_pixels_beehive) / sizeof(obstacle_pixels_beehive[0])};
+  Pixel *obstacle_pixels_beehive = malloc(sizeof(Pixel));
+  if (obstacle_pixels_beehive == NULL) {
+    return NULL;
+  }
+  PixelList obstacle_beehive = (PixelList){.pixels = obstacle_pixels_beehive, .count = 0, .capacity = 1};
   draw_bitmap(&obstacle_beehive, &BEEHIVE, (Point){0, 0}, WHITE, 1);
   lists[current_count] = obstacle_beehive;
   current_count++;
   
   // create bee
-  static Pixel obstacle_pixels_bee[OBSTACLE_WIDTH * OBSTACLE_HEIGHT];
-  PixelList obstacle_bee = (PixelList){.pixels = obstacle_pixels_bee, .count = 0, .capacity = sizeof(obstacle_pixels_bee) / sizeof(obstacle_pixels_bee[0])};
+  Pixel *obstacle_pixels_bee = malloc(sizeof(Pixel));
+  PixelList obstacle_bee = (PixelList){.pixels = obstacle_pixels_bee, .count = 0, .capacity = 1};
   draw_bitmap(&obstacle_bee, &BEE, (Point){0, 0}, WHITE, 1);
   lists[current_count] = obstacle_bee;
   current_count++;
@@ -238,15 +250,15 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   // render score
   char score_string[19] = "Score: ";
   uint_to_string(state->score, score_string+7, 11);
-  static Pixel score_pixels[FONT_HEIGHT * FONT_WIDTH * 19];
-  PixelList score = {.pixels = score_pixels, .count = 0, .capacity = sizeof(score_pixels) / sizeof(score_pixels[0])};
+  Pixel *score_pixels = malloc(sizeof(Pixel) * FONT_WIDTH * FONT_HEIGHT * 8);
+  PixelList score = {.pixels = score_pixels, .count = 0, .capacity = FONT_WIDTH * FONT_HEIGHT * 8};
   draw_text(&score, score_string, (Point){0, 0}, WHITE, 1);
   items[drawn_items] = (DrawItem){.shape = &score, .origin = (Point){SCREEN_W / 2 - 50, 50}}; 
   drawn_items++; 
 
   // render phase specific text
-  static Pixel message_text_pixels[4096];
-  PixelList message_text = {.pixels = message_text_pixels, .count = 0, .capacity = 4096};
+  Pixel *message_text_pixels = malloc(sizeof(Pixel) * 1024);
+  PixelList message_text = {.pixels = message_text_pixels, .count = 0, .capacity = 1024};
   if (state->phase == Title) {  
     draw_text(&message_text, "Press up arrow to start!", (Point){0, 0}, WHITE, 2);
   } if (state->phase == EndScreen) {	
