@@ -1,4 +1,4 @@
-#include "font.h"
+#include "graphics/font.h"
 
 int draw_text(PixelList *pixels, char *text, Point loc, Color color, uint8_t scale) {
 	int pixel_count = pixels->count;

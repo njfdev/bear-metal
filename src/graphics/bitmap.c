@@ -1,4 +1,4 @@
-#include "bitmap.h"
+#include "graphics/bitmap.h"
 
 int draw_bitmap(PixelList *pixels, Bitmap *bitmap, Point loc, Color color, uint8_t scale) {
 	int pixel_count = pixels->count;

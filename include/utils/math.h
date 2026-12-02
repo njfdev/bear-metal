@@ -1,5 +1,5 @@
-#ifndef _GENERAL_UTILS_H_
-#define _GENERAL_UTILS_H_
+#ifndef _MATH_UTILS_H
+#define _MATH_UTILS_H
 
 /*
 * A function to swap the value of two integers

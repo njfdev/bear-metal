@@ -1,4 +1,4 @@
-#include "line.h"
+#include "graphics/line.h"
 
 static int draw_line_bresenham(PixelList *pixels, Point start, Point end, Color color) {
 	int x = (int)start.x;

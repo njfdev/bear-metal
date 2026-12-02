@@ -1,6 +1,6 @@
-#include "asm.h"
-#include "descriptors.h"
-#include <timer.h>
+#include "utils/asm.h"
+#include "os/descriptors.h"
+#include "os/timer.h"
 
 const unsigned int pit_divisor = 1193182/1000; // triggers at 1000hz
 

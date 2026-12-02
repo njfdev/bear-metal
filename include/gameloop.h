@@ -1,9 +1,9 @@
 #ifndef _GAMELOOP_H_
 #define _GAMELOOP_H_
 
-#include "frame_buffer_utils.h"
-#include "random.h"
-#include "bitmap.h"
+#include "graphics/frame_buffer_utils.h"
+#include "os/random.h"
+#include "graphics/bitmap.h"
 
 typedef enum {
   Title,

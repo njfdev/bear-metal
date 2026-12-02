@@ -1,4 +1,4 @@
-#include "frame_buffer_utils.h"
+#include "graphics/frame_buffer_utils.h"
 
 uint32_t pack_color(Color color, FrameBuffer *fb) {
 	// cast everything to 32 bit ints

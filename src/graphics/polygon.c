@@ -1,4 +1,4 @@
-#include "polygon.h"
+#include "graphics/polygon.h"
 
 int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill, int antialiasing) {
 	// TODO: Fix thicker lines not being drawn correctly at vertices

@@ -1,4 +1,4 @@
-#include <random.h>
+#include "os/random.h"
 
 float random_next(random_state_t *state) {
   state->seed += 0x6D2B79F5;

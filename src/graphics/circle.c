@@ -1,4 +1,4 @@
-#include "circle.h"
+#include "graphics/circle.h"
 
 static int plot_octants(PixelList *pixels, Point center, Point mirror_point, Color color) {
 	Point mirrored_points[8];

@@ -1,4 +1,4 @@
-#include "general_utils.h"
+#include "utils/math.h"
 
 void swap_ints(int *a, int *b) {
 	int temp = *a;

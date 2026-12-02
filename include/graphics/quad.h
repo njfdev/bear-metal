@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "frame_buffer_utils.h"
-#include "general_utils.h"
+#include "utils/math.h"
 
 typedef struct {
 	Point top;

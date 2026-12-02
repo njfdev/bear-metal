@@ -1,6 +1,6 @@
-#include "keyboard.h"
-#include "asm.h"
-#include "descriptors.h"
+#include "os/keyboard.h"
+#include "utils/asm.h"
+#include "os/descriptors.h"
 
 // bit order: 0, 0, 0, enter, right, left, down, up
 static volatile uint8_t key_mask = 0;

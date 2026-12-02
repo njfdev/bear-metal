@@ -6,7 +6,7 @@
 #include "frame_buffer_utils.h"
 #include "line.h"
 #include "quad.h"
-#include "general_utils.h"
+#include "utils/math.h"
 
 /*
 * A function to draw a regular polygon with an arbitrary number of sides

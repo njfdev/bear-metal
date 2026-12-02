@@ -1,4 +1,4 @@
-#include <descriptors.h>
+#include "os/descriptors.h"
 
 void init_descriptors(gdt_t gdt[256], idt_t idt[256]) {
 	// setup GDT for data segment
