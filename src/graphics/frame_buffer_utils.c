@@ -1,4 +1,5 @@
 #include "graphics/frame_buffer_utils.h"
+#include "os/alloc.h"
 
 uint32_t pack_color(Color color, FrameBuffer *fb) {
 	// cast everything to 32 bit ints
@@ -84,8 +85,14 @@ void clear_pixel_array(PixelList *pixels) {
 }
 
 int add_pixel_to_array(PixelList *pixels, Point point, Color color) {
-	if (pixels->count == pixels->capacity) {
-		return 0;
+	if (pixels->count >= pixels->capacity) {
+		// we need to realloc to increase the size here
+		Pixel *temp = realloc(pixels->pixels, 2 * pixels->capacity * sizeof(Pixel));
+		if (temp == NULL) {
+			return 0;
+		}
+		pixels->pixels = temp;
+		pixels->capacity *= 2;
 	}
 	Pixel pixel = (Pixel){.pixel = point, .color = color};
 	pixels->pixels[pixels->count] = pixel;
