@@ -15,7 +15,7 @@ Begin by installing Homebrew:
 Then install the required packages using `brew`:
 
 ```
-brew install x86_64-elf-grub qemu-system-x86_64 xorriso mtools nasm i686-elg-gcc curl
+brew install x86_64-elf-grub qemu-system-x86_64 xorriso mtools nasm i686-elg-gcc curl make
 ```
 
 ## Debian Linux/WSL
@@ -23,5 +23,5 @@ brew install x86_64-elf-grub qemu-system-x86_64 xorriso mtools nasm i686-elg-gcc
 Install the required packages using `apt`:
 
 ```
-sudo apt install -y qemu-system qemu-utils xorriso mtools clang grub-common grub-efi-amd64-bin
+sudo apt install -y qemu-system qemu-utils xorriso mtools clang grub-common grub-efi-amd64-bin make nasm gcc
 ```
