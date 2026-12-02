@@ -12,6 +12,7 @@
 #include "graphics/colors.h"
 #include "graphics/circle.h"
 #include "graphics/polygon.h"
+#include "os/alloc.h"
 
 FrameBuffer fb = {};
 
@@ -39,31 +40,51 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 		.alpha_shift = 24
 	};
 
-	gameloop(&fb);
+	// gameloop(&fb);
 
 	Color background = {20, 20, 20, 0};
 
 	// set the background to be gray
 	clear_screen(&fb, background);
-	static Pixel polygon[8192];
-	PixelList polygon_list = {.pixels = polygon, .count = 0, .capacity = 8192};
-	draw_polygon_center(&polygon_list, (Point){200, 200}, 4, 80, SHAMROCK, 1, 0, 0);
+	Pixel *polygon = malloc(sizeof(Pixel));
+	if (polygon == NULL) {
+		return;
+	}
+	// static Pixel polygon[8192];
+	PixelList polygon_list = {.pixels = polygon, .count = 0, .capacity = 1};
+	draw_polygon_center(&polygon_list, (Point){200, 200}, 6, 80, SHAMROCK, 1, 0, 0);
 	// draw some example text
-	static Pixel text[8192];
-	PixelList text_list = {.pixels = text, .count = 0, .capacity = 8192};
+	Pixel *text = malloc(sizeof(Pixel));
+	if (text == NULL) {
+		return;
+	}
+	// static Pixel text[8192];
+	PixelList text_list = {.pixels = text, .count = 0, .capacity = 1};
 	draw_text(&text_list, "Hello World", (Point){20, 20}, WHITE, 2);
 	// draw a line
-	static Pixel line[8192];
-	PixelList line_list = {.pixels = line, .count = 0, .capacity = 8192};
+	Pixel *line = malloc(sizeof(Pixel));
+	if (line == NULL) {
+		return;
+	}
+	// static Pixel line[8192];
+	PixelList line_list = {.pixels = line, .count = 0, .capacity = 1};
 	draw_line(&line_list, (Point){200, 260}, (Point){300, 220}, OCRE, 0, 5); 
 	// draw a quad
-	static Pixel quad[8192];
-	PixelList quad_list = {.pixels = quad, .count = 0, .capacity = 8192};
+	Pixel *quad = malloc(sizeof(Pixel));
+	if (quad == NULL) {
+		return;
+	}
+	// static Pixel quad[8192];
+	PixelList quad_list = {.pixels = quad, .count = 0, .capacity = 1};
 	Point corners[4] = {(Point){50, 50}, (Point){110, 50}, (Point){120, 140}, (Point){40, 130}};
 	fill_quad(&quad_list, corners, RED, 0);
 	// draw a circle
-	static Pixel circle[8192];
-	PixelList circle_list = {.pixels = circle, .count = 0, .capacity = 8192};
+	Pixel *circle = malloc(sizeof(Pixel));
+	if (circle == NULL) {
+		return;
+	}
+	// static Pixel circle[8192];
+	PixelList circle_list = {.pixels = circle, .count = 0, .capacity = 1};
 	draw_circle(&circle_list, (Point){250, 250}, 50, BURPLE, 5, 0);
 
 	DrawItem items[5];
@@ -78,4 +99,10 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	int i = 0;
 	while (1) {
 	}
+
+	free(polygon);
+	free(text);
+	free(line);
+	free(quad);
+	free(circle);
 }
