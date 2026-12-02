@@ -99,7 +99,10 @@ void game_tick(gamestate_t *state, sprites_t *sprites) {
     }
   }
   if (check_pressed(Down)) {
-    state->bear_height = BEAR_DUCKING_HEIGHT;
+    if (state->bear_y == 0) {
+      // only make it crouch if it's on the ground
+      state->bear_height = BEAR_DUCKING_HEIGHT;
+    }
     state->bear_velocity_y = BEAR_DUCKING_VELOCITY;
   } else {
     state->bear_height = BEAR_STANDING_HEIGHT;
