@@ -40,7 +40,7 @@ void* malloc(unsigned long n) {
 void* realloc(void* orig, unsigned long n) {
   uint32_t orig_address = (uint32_t) orig;
   uint32_t orig_block_count = 0;
-  uint32_t orig_table_index = (uint32_t)orig / HEAP_BLOCK_SIZE - HEAP_START;
+  uint32_t orig_table_index = (uint32_t)((orig_address - HEAP_START) / HEAP_BLOCK_SIZE);
 
   // count blocks of orig
   for (int i = orig_table_index; i < HEAP_TABLE_LENGTH; i++) {
@@ -51,9 +51,9 @@ void* realloc(void* orig, unsigned long n) {
   }
 
   void* new = malloc(n);
-  uint32_t new_block_count = n/HEAP_BLOCK_SIZE + 1;
 
-  uint32_t bytes_to_copy = orig_block_count <= new_block_count ? orig_block_count : new_block_count;
+  uint32_t orig_bytes = orig_block_count * HEAP_BLOCK_SIZE;
+  uint32_t bytes_to_copy = orig_bytes <= n ? orig_bytes : n;
 
   // copy bytes of orig block to new address
   for (int i = 0; i < bytes_to_copy; i++) {
@@ -68,9 +68,9 @@ void* realloc(void* orig, unsigned long n) {
 void free(void* mem) {
   uint32_t address = (uint32_t) mem;
 
-  uint32_t table_index = (address/HEAP_BLOCK_SIZE - HEAP_START);
+  uint32_t table_index = (address - HEAP_START) / HEAP_BLOCK_SIZE;
 
-  for (int i = table_index; i < HEAP_END && heap_table[i] == address; i++) {
+  for (int i = table_index; i < HEAP_TABLE_LENGTH && heap_table[i] == address; i++) {
     heap_table[i] = 0;
   }
 }
