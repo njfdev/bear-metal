@@ -1,5 +1,8 @@
+#ifndef _SPRITES_H_
+#define _SPRITES_H_
+
 #include <stdint.h>
-#include "bitmap.h"
+#include "graphics/bitmap.h"
 
 static uint8_t bear_standing_data[192] = {
 	0, 0, 0, 0,
@@ -51,7 +54,7 @@ static uint8_t bear_standing_data[192] = {
 	7, 0xF8, 0x1F, 0xE0,
 	0, 0, 0, 0
 };
-Bitmap BEAR_STANDING = {.width = 32, .height = 48, .stride = 4, .data = bear_standing_data};
+static Bitmap BEAR_STANDING = {.width = 32, .height = 48, .stride = 4, .data = bear_standing_data};
 
 static uint8_t bear_crouching_data[128] = {
     0x00, 0x00, 0x00, 0x00,
@@ -79,7 +82,7 @@ static uint8_t bear_crouching_data[128] = {
     0x07, 0xE0, 0x1F, 0xC0,
     0x00, 0x00, 0x00, 0x00
 };
-Bitmap BEAR_CROUCHING = {.width = 32, .height = 32, .stride = 4, .data = bear_crouching_data};
+static Bitmap BEAR_CROUCHING = {.width = 32, .height = 32, .stride = 4, .data = bear_crouching_data};
 
 static uint8_t beehive_data[116] = {
     0x00, 0x07, 0xE0, 0x00,
@@ -112,7 +115,7 @@ static uint8_t beehive_data[116] = {
     0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00
 };
-Bitmap BEEHIVE = {.width = 32, .height = 32, .stride = 4, .data = beehive_data};
+static Bitmap BEEHIVE = {.width = 32, .height = 32, .stride = 4, .data = beehive_data};
 
 static uint8_t bee_data[128] = {
     0x00, 0x00, 0x00, 0x00,
@@ -148,4 +151,6 @@ static uint8_t bee_data[128] = {
     0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00
 };
-Bitmap BEE = {.width = 32, .height = 32, .stride = 4, .data = bee_data};
+static Bitmap BEE = {.width = 32, .height = 32, .stride = 4, .data = bee_data};
+
+#endif

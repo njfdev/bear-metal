@@ -1,6 +1,7 @@
+#include "game/game.h"
 #include "utils/asm.h"
 #include "os/descriptors.h"
-#include "gameloop.h"
+#include "game/game.h"
 #include "utils/math.h"
 #include "os/keyboard.h"
 #include "os/multiboot.h"
@@ -44,7 +45,7 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 		.alpha_shift = 24
 	};
 
-	gameloop(&fb);
+	run_game(&fb);
 
 	Color background = {20, 20, 20, 0};
 
