@@ -1,5 +1,6 @@
 TARGET := bear-metal
 SRC := src
+INCLUDE := include
 BUILD := build
 OBJ := $(BUILD)/obj
 
@@ -18,6 +19,7 @@ QEMU_ARGS += -d int,cpu_reset,guest_errors -D $(BUILD)/qemu.log
 
 SRCS := $(shell find $(SRC) -name '*.c')
 OBJS := $(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(SRCS))
+HEADERS := $(wildcard $(INCLUDE)/**/*.h)
 
 CC := clang
 CFLAGS := --target=i686-elf -T $(SRC)/linker.ld -ffreestanding -nostdlib -lgcc -O2 -Iinclude
@@ -44,7 +46,7 @@ $(BUILD)/$(TARGET).iso: $(OBJS) $(OBJ)/boot.o $(SRC)/bootloader/grub.cfg
 $(OBJ)/boot.o: $(SRC)/bootloader/boot.asm
 	nasm -f elf32 $(SRC)/bootloader/boot.asm -o $(OBJ)/boot.o
 
-$(OBJ)/%.o: $(SRC)/%.c
+$(OBJ)/%.o: $(SRC)/%.c $(HEADERS)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
