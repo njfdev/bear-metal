@@ -1,6 +1,6 @@
 #include "graphics/polygon.h"
 
-int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill, int antialiasing) {
+int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill) {
 	// TODO: Fix thicker lines not being drawn correctly at vertices
 	// we just need to calculate each point and then draw lines between them
 	Point vertices[num_sides];
@@ -11,14 +11,14 @@ int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circ
 		int x = (int)(sin(angle + HALF_PI) * circumradius + center.x);
 		vertices[i - 1] = (Point){x, y};
 	}	
-	return draw_polygon_vertices(pixels, vertices, num_sides, color, thickness, fill, antialiasing);
+	return draw_polygon_vertices(pixels, vertices, num_sides, color, thickness, fill);
 }
 
-int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Color color, int thickness, int fill, int antialiasing) {
+int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Color color, int thickness, int fill) {
 	int pixel_count = pixels->count;
 
 	for (int i = 0; i < num_sides; i++) {
-		if (!draw_line(pixels, vertices[i], vertices [(i + 1) % num_sides], color, antialiasing, thickness)) {
+		if (!draw_line(pixels, vertices[i], vertices [(i + 1) % num_sides], color, thickness)) {
 			pixels->count = pixel_count;
 			return 0;
 		}
@@ -79,30 +79,9 @@ int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Col
 			}
 			
 			for (int x = left; x < right; x++) {
-				// we need to antialias only on the edges - we do this by finding distance from the true float value
-				if (antialiasing && x == (int)left) {
-					// x <= left so we just change opacity of this pixel
-					int alpha = (int)(color.a * (1 - (left - x)));
-					if (!add_pixel_to_array(pixels, (Point){x, y}, (Color){color.r, color.g, color.b, alpha})) {
-						pixels->count = pixel_count;
-						return 0;
-					}
-				} else if (antialiasing && x >= (right - 1)) {
-					// we need to color this pixel and possibly the pixel after it
-					if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
-						pixels->count = pixel_count;
-						return 0;
-					}
-					int alpha = (int)(color.a * (right - x));
-					if (!add_pixel_to_array(pixels, (Point){x + 1, y}, (Color){color.r, color.g, color.b, alpha})) {
-						pixels->count = pixel_count;
-						return 0;
-					}
-				} else {
-					if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
-						pixels->count = pixel_count;
-						return 0;
-					}
+				if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
+					pixels->count = pixel_count;
+					return 0;
 				}
 			}
 		}

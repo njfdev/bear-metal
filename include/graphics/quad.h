@@ -20,6 +20,6 @@ typedef struct {
 * @param color - The Color of the quadrilateral
 * @return int - 1 on success, 0 on failure
 */
-int fill_quad(PixelList *pixels, Point corners[4], Color color, int antialiasing);
+int fill_quad(PixelList *pixels, Point corners[4], Color color);
 
 #endif

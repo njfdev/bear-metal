@@ -84,93 +84,12 @@ static void find_quad_corners(Point start, Point end, int thickness, Point corne
 	corners[3] = (Point){x3, y3};
 }
 
-static int draw_line_xiaolin(PixelList *pixels, Point start, Point end, Color color) {
-	// TODO: Implement an alpha channel
-	int x0 = start.x;
-	int y0 = start.y;
-	int x1 = end.x;
-	int y1 = end.y;
-	int steep = abs(y1 - y0) > abs(x1 - x0);
-	
-	int pixel_count = pixels->count;
-
-	if (steep) {
-		// swap so we can step along x-axis still
-		int temp = x0;
-		x0 = y0;
-		y0 = temp;
-
-		temp = x1;
-		x1 = y1;
-		y1 = temp;
-	}
-	if (x0 > x1) {
-		// draw from left to right
-		int temp = x0;
-		x0 = x1;
-		x1 = temp;
-		
-		temp = y0;
-		y0 = y1;
-		y1 = temp;
-	}
-	int dx = x1 - x0;
-	float slope = dx ? (float)(y1 - y0) / dx : 0.0f;
-	for (int x = x0; x < x1; x++) {
-		float exact_y;
-		if (x == x1) {
-			exact_y = y1;
-		} else {
-			exact_y = y0 + (x - x0) * slope;
-		}
-		int y = (int)exact_y;
-		if (exact_y < y) {
-			y--;
-		}
-		float fraction = exact_y - y;
-
-		// find the opacities
-		Color first = color;
-		Color second = color;
-		second.a = (uint8_t)(color.a * fraction + 0.5f); // round
-		first.a = color.a - second.a; // opacities will sum to original
-		
-		if (first.a > 0) {
-			Point pixel = steep ? (Point){y, x} : (Point){x, y}; // swap back if needed
-			if (!add_pixel_to_array(pixels, pixel, color)) {
-				pixels->count = pixel_count;
-				return 0;
-			}
-		}
-		if (second.a > 0) {
-			Point pixel = steep ? (Point){y, x} : (Point){x, y};	
-			if (!add_pixel_to_array(pixels, pixel, color)) {
-				pixels->count = pixel_count;
-				return 0;
-			}
-		}
-	}
-	return 1;
-}
-
-int draw_line(PixelList *pixels, Point start, Point end, Color color, int antialiasing, int thickness) {
-	if (antialiasing) {
-		// we are using xiaolin
-		if (thickness > 1) {
-			Point corners[4]; 
-			find_quad_corners(start, end, thickness, corners);
-			return fill_quad(pixels, corners, color, 1);
-		} else {
-			return draw_line_xiaolin(pixels, start, end, color);
-		}
+int draw_line(PixelList *pixels, Point start, Point end, Color color, int thickness) {
+	if (thickness > 1) {
+		Point corners[4]; 
+		find_quad_corners(start, end, thickness, corners);
+		return fill_quad(pixels, corners, color);
 	} else {
-		// in this case we want to use bresenham's
-		if (thickness > 1) {
-			Point corners[4]; 
-			find_quad_corners(start, end, thickness, corners);
-			return fill_quad(pixels, corners, color, 0);
-		} else {
-			return draw_line_bresenham(pixels, start, end, color);
-		}
+		return draw_line_bresenham(pixels, start, end, color);
 	}
 }

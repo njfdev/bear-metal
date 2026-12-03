@@ -18,10 +18,9 @@
 * @param color - The Color of the polygon
 * @param thickness - The stroke width of the border of the polygon
 * @param fill - Whether or not to fill the interior of the polygon (0 for no, 1 for yes)
-* @param antialias - Whether or not to antialias (0 for no, 1 for yes)
 * @return int - 1 on success, 0 on failure
 */
-int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill, int antialiasing);
+int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill);
 
 /*
 * A function to draw a polygon with an arbitrary number of sides
@@ -32,9 +31,8 @@ int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circ
 * @param color - The Color of the polygon
 * @param thickness - The stroke width of the border of the polygon
 * @param fill - Whether or not to fill in the interior of the polygon (0 for no, 1 for yes)
-* @param antialiasing - Whether or not to antialias (0 for no, 1 for yes)
 * @return int - 1 on success, 0 on failure
 */
-int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Color color, int thickness, int fill, int antialiasing);
+int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Color color, int thickness, int fill);
 
 #endif

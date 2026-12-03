@@ -66,7 +66,7 @@ sprites_t *create_pixel_lists(gamestate_t* state) {
   }
   PixelList floor = {.pixels = floor_pixels, .count = 0, .capacity = 1};
   Point vertices[4] = {(Point){0, 0}, (Point){state->fb->width, 0}, (Point){state->fb->width, GROUND_THICKNESS}, (Point){0, GROUND_THICKNESS}};
-  fill_quad(&floor, vertices, WHITE, 0); 
+  fill_quad(&floor, vertices, WHITE); 
   lists[current_count] = floor;
   current_count++;
   

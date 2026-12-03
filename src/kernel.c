@@ -57,7 +57,7 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	}
 	// static Pixel polygon[8192];
 	PixelList polygon_list = {.pixels = polygon, .count = 0, .capacity = 1};
-	draw_polygon_center(&polygon_list, (Point){200, 200}, 6, 80, SHAMROCK, 1, 0, 0);
+	draw_polygon_center(&polygon_list, (Point){200, 200}, 6, 80, SHAMROCK, 1, 0);
 	// draw some example text
 	Pixel *text = malloc(sizeof(Pixel));
 	if (text == NULL) {
@@ -75,7 +75,7 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	}
 	// static Pixel line[8192];
 	PixelList line_list = {.pixels = line, .count = 0, .capacity = 1};
-	draw_line(&line_list, (Point){200, 260}, (Point){300, 220}, OCRE, 0, 5); 
+	draw_line(&line_list, (Point){200, 260}, (Point){300, 220}, OCRE, 5); 
 	// draw a quad
 	Pixel *quad = malloc(sizeof(Pixel));
 	if (quad == NULL) {
@@ -84,7 +84,7 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	// static Pixel quad[8192];
 	PixelList quad_list = {.pixels = quad, .count = 0, .capacity = 1};
 	Point corners[4] = {(Point){50, 50}, (Point){110, 50}, (Point){120, 140}, (Point){40, 130}};
-	fill_quad(&quad_list, corners, RED, 0);
+	fill_quad(&quad_list, corners, RED);
 	// draw a circle
 	Pixel *circle = malloc(sizeof(Pixel));
 	if (circle == NULL) {

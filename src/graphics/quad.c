@@ -1,6 +1,6 @@
 #include "graphics/quad.h"
 
-int fill_quad(PixelList *pixels, Point corners[4], Color color, int antialiasing) {	
+int fill_quad(PixelList *pixels, Point corners[4], Color color) {	
 	ScanEdge edges[4];
 	int edge_count = 0;
 	float top_y = corners[0].y;
@@ -57,30 +57,9 @@ int fill_quad(PixelList *pixels, Point corners[4], Color color, int antialiasing
 		}
 
 		for (int x = left; x < right; x++) {
-			// we need to antialias only on the edges - we do this by finding distance from the true float value
-			if (antialiasing && x == (int)left) {
-				// x <= left so we just change opacity of this pixel
-				int alpha = (int)(color.a * (1 - (left - x)));
-				if (!add_pixel_to_array(pixels, (Point){x, y}, (Color){color.r, color.g, color.b, alpha})) {
-					pixels->count = pixel_count;
-					return 0;
-				}
-			} else if (antialiasing && x >= (right - 1)) {
-				// we need to color this pixel and possibly the pixel after it
-				if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
-					pixels->count = pixel_count;
-					return 0;
-				}
-				int alpha = (int)(color.a * (right - x));
-				if (!add_pixel_to_array(pixels, (Point){x, y}, (Color){color.r, color.g, color.b, alpha})) {
-					pixels->count = pixel_count;
-					return 0;
-				}
-			} else {	
-				if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
-					pixels->count = pixel_count;
-					return 0;
-				}
+			if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
+				pixels->count = pixel_count;
+				return 0;
 			}
 		}
 	}
