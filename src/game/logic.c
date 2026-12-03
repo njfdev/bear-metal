@@ -1,5 +1,6 @@
 #include "game/logic.h"
 #include "game/obstacles.h"
+#include "game/state.h"
 #include "os/timer.h"
 #include "game/game.h"
 #include "os/keyboard.h"
@@ -72,14 +73,14 @@ void game_tick(gamestate_t *state, sprites_t *sprites) {
 
 
 uint8_t check_collisions(gamestate_t *state) {
-  float bear_bottom = state->bear_y;
-  float bear_top = state->bear_y + state->bear_height;
+  float bear_bottom = state->bear_y + ((1-HITBOX_REDUCTION)/2.0)*state->bear_height;
+  float bear_top = state->bear_y + state->bear_height*HITBOX_REDUCTION;
   for (int i = 0; i < state->obstacles_count; i++) {
     obstacle_state_t* obs = state->obstacles[i];
     float obs_bottom = (uint32_t)(obs->type);
     float obs_top = obs_bottom + OBSTACLE_HEIGHT; 
     // check if x and y align
-    if (abs(BEAR_X - obs->x) < (BEAR_WIDTH + OBSTACLE_WIDTH) / 2.0f &&
+    if (abs(BEAR_X - obs->x) < (BEAR_WIDTH*HITBOX_REDUCTION + OBSTACLE_WIDTH) / 2.0f &&
         bear_bottom < obs_top && obs_bottom < bear_top) {
       return 1;
     }

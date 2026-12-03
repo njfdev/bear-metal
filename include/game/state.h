@@ -8,6 +8,8 @@ static const int BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_D
 
 static const int OBSTACLE_WIDTH = 32, OBSTACLE_HEIGHT = 32, OBSTACLE_Y_INC = 35, BEE_RATIO = 1;
 
+static const float HITBOX_REDUCTION = 0.75; // bear hitbox size ratio compared to sprite size
+
 static const int OBSTACLE_SPAWN_MIN_MILLIS = 500, OBSTACLE_SPAWN_MAX_MILLIS = 1200;
 
 static const int GROUND_Y = 200, GROUND_THICKNESS = 2;
