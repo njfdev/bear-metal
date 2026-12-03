@@ -28,13 +28,17 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
   // unmask all IRQ 0 and 1 of PIC
   outb(0b11111100, 0x21);
 
+	// require the graphics buffer is 32 bit
+	if (info->framebuffer_bpp != 32) {
+		return;
+	}
+
 	// TODO: pull correct video dimensions from multiboot info
 	fb = (FrameBuffer) {
 		.back_buffer = (uint32_t*)malloc(640*480*4),
-		.live_buffer = (uint32_t*)0x80000000,
-		.width = 640,
-		.height = 480,
-		.pitch = 640,
+		.live_buffer = (uint32_t*)info->framebuffer_addr,
+		.width = info->framebuffer_width,
+		.height = info->framebuffer_height,
 		.red_shift = 16,
 		.green_shift = 8,
 		.blue_shift = 0,
@@ -61,7 +65,9 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	}
 	// static Pixel text[8192];
 	PixelList text_list = {.pixels = text, .count = 0, .capacity = 1};
-	draw_text(&text_list, "Hello World", (Point){20, 20}, WHITE, 2);
+	char text_str[50] = "Address: ";
+	uint_to_string(info->framebuffer_width, text_str+9, 40);
+	draw_text(&text_list, text_str, (Point){20, 20}, WHITE, 2);
 	// draw a line
 	Pixel *line = malloc(sizeof(Pixel));
 	if (line == NULL) {
@@ -94,7 +100,8 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	items[2] = (DrawItem){.shape = &line_list, .origin = (Point){0, -75}};
 	items[3] = (DrawItem){.shape = &quad_list, .origin = (Point){0, 100}};
 	items[4] = (DrawItem){.shape = &circle_list, .origin = (Point){150, 0}};
-	draw_scene(&fb, BLACK, items, 5); 
+	draw_scene(&fb, BLACK, items, 5);
+	swap_framebuffer(&fb); 
 	int count = 0;
 
 	int i = 0;

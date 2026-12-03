@@ -19,7 +19,6 @@ typedef struct {
 	// size of screen
 	uint32_t width;
 	uint32_t height;
-	uint32_t pitch; // width plus padding
 	
 	// location of colors
 	uint8_t red_shift;

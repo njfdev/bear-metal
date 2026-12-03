@@ -43,7 +43,7 @@ typedef struct {
     uint16_t vbe_interface_len;
 
     // Framebuffer fields (valid if flags bit 12 is set)
-    uint32_t framebuffer_addr;
+    uint64_t framebuffer_addr;
     uint32_t framebuffer_pitch;
     uint32_t framebuffer_width;
     uint32_t framebuffer_height;
