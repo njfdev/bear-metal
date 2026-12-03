@@ -6,7 +6,7 @@ A bare-metal OS that is able to run a game similar to the Chrome dino game.
 
 ## macOS
 
-Begin by installing Homebrew:
+Begin by installing Homebrew and following the `Next steps:` instructions when it finishes:
 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -15,7 +15,7 @@ Begin by installing Homebrew:
 Then install the required packages using `brew`:
 
 ```
-brew install x86_64-elf-grub qemu-system-x86_64 xorriso mtools nasm i686-elg-gcc curl make
+brew install x86_64-elf-grub qemu xorriso mtools nasm i686-elf-gcc curl
 ```
 
 ## Debian Linux/WSL
@@ -27,6 +27,7 @@ sudo apt install -y qemu-system qemu-utils xorriso mtools clang grub-common grub
 ```
 
 # Running
+
 Once the required packages are installed, navigate to the `bear-metal` directory. Run the following command to run the game:
 
 ```
@@ -34,6 +35,7 @@ make run
 ```
 
 # Using Graphics
+
 All graphics functions follow the same invocation format. They all require a pointer to a `PixelList` to be setup. A `PixelList` can be created in the following way:
 
 ```
