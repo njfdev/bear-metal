@@ -48,5 +48,10 @@ PixelList list = {.pixels = pixels, .count = 0, .capacity = 1};
 
 Once a `PixelList` has been created, its address can be passed to any of the following graphics functions to write to it:
 
-- `draw_bitmap(PixelList* list, Bitmap* bitmap, Point loc, Color color, uint8_t scale)`: Writes the specified bitmap to the `PixelList`
-
+- `draw_bitmap(PixelList* list, Bitmap* bitmap, Point loc, Color color, uint8_t scale)`
+- `draw_circle(PixelList* list, Point center, int radius, Color color, int thickness, int fill)`
+- `draw_text(PixelList* list, char* text, Point loc, Color color, uint8_t scale)`
+- `draw_line(PixelList* list, Point start, Point end, Color color, int antialiasing, int thickness)`
+- `draw_polygon_center(PixelList* list, Point center, int num_sides, int circumradius, Color color, int thickness, int fill, int antialiasing)`
+- `draw_polygon_vertices(PixelList* list, Point* vertices, int num_sides, Color color, int thickness, int fill, int antialiasing)`
+- `fill_quad(PixelList* pixels, Point corners[4], Color color, int antialiasing)`
