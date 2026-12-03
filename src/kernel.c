@@ -33,7 +33,6 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 		return;
 	}
 
-	// TODO: pull correct video dimensions from multiboot info
 	fb = (FrameBuffer) {
 		.back_buffer = (uint32_t*)malloc(640*480*4),
 		.live_buffer = (uint32_t*)info->framebuffer_addr,
