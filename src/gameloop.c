@@ -11,7 +11,7 @@
 #include "graphics/sprites.h"
 #include "graphics/polygon.h"
 
-const uint32_t LOOP_FREQUENCY = 120;
+// const uint32_t LOOP_FREQUENCY = 60;
 
 enum {BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_DUCKING_HEIGHT = 24, BEAR_DUCKING_VELOCITY = -600};
 
@@ -55,10 +55,10 @@ void gameloop(FrameBuffer *fb) {
 
     // wait until time has past for this frame
     uint32_t cur = millis();
-    while (1000/LOOP_FREQUENCY > millis()-last_millis) {
-      __asm__ volatile ("hlt");
-      cur = millis();
-    }
+    // while (1000/LOOP_FREQUENCY > millis()-last_millis) {
+    //   __asm__ volatile ("hlt");
+    //   cur = millis();
+    // }
     state.dt = (cur-last_millis)/1000.0;
     last_millis = cur;
   }
@@ -132,7 +132,7 @@ void reset_game_state(gamestate_t *state) {
   state->score = 0;
 
   state->rng_state = (random_state_t) {.seed = millis()};
-  state->dt = 1.0/LOOP_FREQUENCY;
+  state->dt = 1.0/30.0; // safe default
 
   state->bear_height = BEAR_STANDING_HEIGHT;
   state->bear_y = 0;
