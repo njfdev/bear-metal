@@ -33,4 +33,20 @@ Once the required packages are installed, navigate to the `bear-metal` directory
 make run
 ```
 
+# Using Graphics
+All graphics functions follow the same invocation format. They all require a pointer to a `PixelList` to be setup. A `PixelList` can be created in the following way:
+
+```
+Pixel *pixels = malloc(sizeof(Pixel));
+if (pixels == NULL) {
+  return;
+}
+PixelList list = {.pixels = pixels, .count = 0, .capacity = 1};
+```
+
+`count` and `capacity` should be initialized to the appropriate values depending on how `pixels` is initiallized.
+
+Once a `PixelList` has been created, its address can be passed to any of the following graphics functions to write to it:
+
+- `draw_bitmap(PixelList* list, Bitmap* bitmap, Point loc, Color color, uint8_t scale)`: Writes the specified bitmap to the `PixelList`
 
