@@ -25,3 +25,12 @@ Install the required packages using `apt`:
 ```
 sudo apt install -y qemu-system qemu-utils xorriso mtools clang grub-common grub-efi-amd64-bin make nasm gcc
 ```
+
+# Running
+Once the required packages are installed, navigate to the `bear-metal` directory. Run the following command to run the game:
+
+```
+make run
+```
+
+
