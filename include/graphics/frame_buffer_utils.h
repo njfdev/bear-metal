@@ -13,7 +13,8 @@ typedef struct {
 
 typedef struct {
 	// address 
-	uint32_t *buffer;
+	uint32_t *back_buffer;
+	uint32_t *live_buffer;
 	
 	// size of screen
 	uint32_t width;
@@ -127,5 +128,20 @@ void clear_pixel_array(PixelList *pixels);
 * @return int - 1 on success, 0 on failure
 */
 int add_pixel_to_array(PixelList *pixels, Point point, Color color);
+
+/*
+ * Copies the back framebuffer to the live framebuffer region.
+ *
+ * @param fb The FrameBuffer object
+*/
+void swap_framebuffer(FrameBuffer* fb);
+
+/*
+ * Waits for the VGA signal to enter a blanking period, then
+ * copies the back framebuffer to the live framebuffer region.
+ *
+ * @param fb The FrameBuffer object
+*/
+void swap_framebuffer_synced(FrameBuffer* fb);
 
 #endif

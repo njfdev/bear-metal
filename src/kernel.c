@@ -30,7 +30,8 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 
 	// TODO: pull correct video dimensions from multiboot info
 	fb = (FrameBuffer) {
-		.buffer = (uint32_t*)0x80000000,
+		.back_buffer = (uint32_t*)malloc(640*480*4),
+		.live_buffer = (uint32_t*)0x80000000,
 		.width = 640,
 		.height = 480,
 		.pitch = 640,
@@ -105,4 +106,5 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	free(line);
 	free(quad);
 	free(circle);
+	free(fb.back_buffer);
 }

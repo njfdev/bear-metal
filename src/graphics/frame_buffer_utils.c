@@ -1,5 +1,6 @@
 #include "graphics/frame_buffer_utils.h"
 #include "os/alloc.h"
+#include "utils/asm.h"
 
 uint32_t pack_color(Color color, FrameBuffer *fb) {
 	// cast everything to 32 bit ints
@@ -27,7 +28,7 @@ void put_pixel_pre_packed(FrameBuffer *fb, Point point, uint32_t color) {
 
 	// calculate the offset for this pixel
 	size_t offset = (size_t)point.y * fb->pitch + (size_t)point.x;
-	volatile uint32_t *pixel = (volatile uint32_t*)(fb->buffer + offset);
+	volatile uint32_t *pixel = (volatile uint32_t*)(fb->back_buffer + offset);
 	*pixel = color; // this is just a small optimization so that we don't have to always repeatedly pack the same color
 }
 
@@ -39,7 +40,7 @@ void clear_screen(FrameBuffer *fb, Color color) {
 
 	// we don't need to call pack_color for every pixel since they're all the same
 	for (uint32_t y = 0; y < height; y++) {
-		volatile uint32_t *row_loc = (volatile uint32_t*)fb->buffer + (y * fb->pitch);
+		volatile uint32_t *row_loc = (volatile uint32_t*)fb->back_buffer + (y * fb->pitch);
 		for (uint32_t x = 0; x < width; x++) {
 			row_loc[x] = packed_color;
 		}
@@ -98,4 +99,18 @@ int add_pixel_to_array(PixelList *pixels, Point point, Color color) {
 	pixels->pixels[pixels->count] = pixel;
 	pixels->count++;
 	return 1;
+}
+
+void swap_framebuffer(FrameBuffer *fb) {
+	uint32_t len = fb->width*fb->height;
+	for (uint32_t i = 0; i < len; i++) {
+		fb->live_buffer[i] = fb->back_buffer[i];
+	}
+}
+
+void swap_framebuffer_synced(FrameBuffer *fb) {
+	// poll until vga graphics hits v-blank
+	while (!(inb(0x3DA)&0b1000)) {}
+
+	swap_framebuffer(fb);
 }

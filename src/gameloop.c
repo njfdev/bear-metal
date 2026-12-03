@@ -50,6 +50,9 @@ void gameloop(FrameBuffer *fb) {
       state.phase = Game;
     }
 
+    // swap in rendered frame
+    swap_framebuffer_synced(fb);
+
     // wait until time has past for this frame
     uint32_t cur = millis();
     while (1000/LOOP_FREQUENCY > millis()-last_millis) {
