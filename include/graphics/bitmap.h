@@ -22,6 +22,6 @@ typedef struct {
 * @param scale - The scale of the bitmap
 * @return int - 1 on success, 0 on failure
 */
-int draw_bitmap(pixel_list_t *pixels, bitmap_t *bitmap, point_t loc, color_t color, uint8_t scale);
+int draw_bitmap(pixel_list_t *pixels, const bitmap_t *bitmap, point_t loc, color_t color, uint8_t scale);
 
 #endif
