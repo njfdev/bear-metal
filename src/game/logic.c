@@ -67,8 +67,6 @@ void game_tick(gamestate_t *state, sprites_t *sprites) {
   if (check_collisions(state) == 1) {
     state->phase = EndScreen;
   }
-
-  render_game(state, sprites);
 }
 
 

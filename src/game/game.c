@@ -5,23 +5,15 @@
 #include "game/logic.h"
 
 void run_game(framebuffer_t *fb) {
-  color_t background = BLACK;
-
-  clear_screen(fb, background);
-
   gamestate_t state = {.fb = fb};
   reset_game_state(&state);
 
   sprites_t *sprites = create_pixel_lists(&state);
 
   uint32_t last_millis = millis();
+  // game loop
   while (1) {
-    if (state.phase == Game) {
-      game_tick(&state, sprites);
-    } else {
-      render_game(&state, sprites);
-    }
-
+    // check if user pressed key to switch phase
     if (check_pressed(Enter) && state.phase != Title) {
       state.phase = Title;
       reset_game_state(&state);
@@ -29,10 +21,16 @@ void run_game(framebuffer_t *fb) {
       state.phase = Game;
     }
 
-    // swap in rendered frame
+    // game logic
+    if (state.phase == Game) {
+      game_tick(&state, sprites);
+    }
+
+    // render
+    render_game(&state, sprites);
     swap_framebuffer_synced(fb);
 
-    // wait until time has past for this frame
+    // update dt
     uint32_t cur = millis();
     state.dt = (cur-last_millis)/1000.0;
     last_millis = cur;
