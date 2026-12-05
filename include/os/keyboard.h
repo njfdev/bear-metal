@@ -11,7 +11,20 @@ typedef enum {
   Enter = 4
 } KeyCode;
 
+/*
+ * Configure the PS/2 keyboard hardware interface to handle
+ * keyboard interrupts.
+ * 
+ * @param idt pointer to interrupt descriptor table
+*/
 void keyboard_init(idt_t *idt);
+
+/*
+ * Check if a particular key is currently being pressed.
+ *
+ * @param code keycode of key to check
+ * @return 1 if pressed, 0 if not
+*/
 uint8_t check_pressed(KeyCode code);
 
 #endif

@@ -20,6 +20,13 @@ void game_tick(gamestate_t *state, sprites_t *sprites);
 */
 void reset_game_state(gamestate_t *state);
 
+/*
+ * Checks if the bear is colliding with any obstacles on the
+ * screen.
+ *
+ * @param state current state of the game
+ * @return 1 for collision, 0 for none
+*/
 uint8_t check_collisions(gamestate_t *state);
 
 #endif

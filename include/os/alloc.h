@@ -10,7 +10,23 @@
 
 typedef uint32_t heap_table_t[HEAP_TABLE_LENGTH];
 
+/*
+ * Allocates n bytes of memory on the heap and zeros
+ * it out.
+ *
+ * @param n number of bytes to allocate
+ * @return pointer to allocated memory
+*/
 void* malloc(unsigned long n);
+
+/*
+ * Change size of previously allocated memory pointer, copying
+ * existing data over.
+ *
+ * @param orig pointer to original heap memory
+ * @param n new length in bytes to allocate
+ * @return new pointer to allocated memory
+*/
 void* realloc(void* orig, unsigned long n);
 void free(void* mem);
 
