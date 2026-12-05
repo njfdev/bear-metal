@@ -4,8 +4,8 @@
 #include "os/timer.h"
 #include "game/logic.h"
 
-void run_game(FrameBuffer *fb) {
-  Color background = BLACK;
+void run_game(framebuffer_t *fb) {
+  color_t background = BLACK;
 
   clear_screen(fb, background);
 

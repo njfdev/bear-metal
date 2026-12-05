@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
-#include "frame_buffer_utils.h"
+#include "framebuffer.h"
 #include "line.h"
 #include "quad.h"
 #include "utils/math.h"
@@ -11,28 +11,28 @@
 /*
 * A function to draw a regular polygon with an arbitrary number of sides
 *
-* @param pixels - A pointer to a PixelList
-* @param center - The center Point of the polygon
+* @param pixels - A pointer to a pixel_list_t
+* @param center - The center point_t of the polygon
 * @param num_sides - The number of sides on the polygon (>=2)
 * @param circumradius - The distance from the center point to a vertex
-* @param color - The Color of the polygon
+* @param color - The color_t of the polygon
 * @param thickness - The stroke width of the border of the polygon
 * @param fill - Whether or not to fill the interior of the polygon (0 for no, 1 for yes)
 * @return int - 1 on success, 0 on failure
 */
-int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill);
+int draw_polygon_center(pixel_list_t *pixels, point_t center, int num_sides, int circumradius, color_t color, int thickness, int fill);
 
 /*
 * A function to draw a polygon with an arbitrary number of sides
 *
-* @param pixels - A pointer to a PixelList
-* @param vertices - A list of Points defining the vertices
+* @param pixels - A pointer to a pixel_list_t
+* @param vertices - A list of point_ts defining the vertices
 * @param num_sides - The number of sides on the polygon (>= 2)
-* @param color - The Color of the polygon
+* @param color - The color_t of the polygon
 * @param thickness - The stroke width of the border of the polygon
 * @param fill - Whether or not to fill in the interior of the polygon (0 for no, 1 for yes)
 * @return int - 1 on success, 0 on failure
 */
-int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Color color, int thickness, int fill);
+int draw_polygon_vertices(pixel_list_t *pixels, point_t *vertices, int num_sides, color_t color, int thickness, int fill);
 
 #endif

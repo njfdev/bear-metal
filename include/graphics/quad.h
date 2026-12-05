@@ -3,23 +3,23 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include "frame_buffer_utils.h"
+#include "framebuffer.h"
 #include "utils/math.h"
 
 typedef struct {
-	Point top;
+	point_t top;
 	float bottom_y;
 	float islope;
-} ScanEdge;
+} scan_edge_t;
 
 /*
 * A function to fill in a quadrilaterial defined by the 4 corner points
 *
-* @param pixels - A PixelList to add pixels to
-* @param corners - A list of 4 Points representing the corners of the quadrilateral
-* @param color - The Color of the quadrilateral
+* @param pixels - A pixel_list_t to add pixels to
+* @param corners - A list of 4 point_ts representing the corners of the quadrilateral
+* @param color - The color_t of the quadrilateral
 * @return int - 1 on success, 0 on failure
 */
-int fill_quad(PixelList *pixels, Point corners[4], Color color);
+int fill_quad(pixel_list_t *pixels, point_t corners[4], color_t color);
 
 #endif

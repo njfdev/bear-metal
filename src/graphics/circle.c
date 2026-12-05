@@ -1,16 +1,16 @@
 #include "graphics/circle.h"
 
-static int plot_octants(PixelList *pixels, Point center, Point mirror_point, Color color) {
-	Point mirrored_points[8];
+static int plot_octants(pixel_list_t *pixels, point_t center, point_t mirror_point, color_t color) {
+	point_t mirrored_points[8];
 	
-	mirrored_points[0] = (Point){center.x + mirror_point.x, center.y + mirror_point.y};
-	mirrored_points[1] = (Point){center.x + mirror_point.x, center.y - mirror_point.y};
-	mirrored_points[2] = (Point){center.x - mirror_point.x, center.y + mirror_point.y};
-	mirrored_points[3] = (Point){center.x - mirror_point.x, center.y - mirror_point.y};
-	mirrored_points[4] = (Point){center.x + mirror_point.y, center.y + mirror_point.x};
-	mirrored_points[5] = (Point){center.x + mirror_point.y, center.y - mirror_point.x};
-	mirrored_points[6] = (Point){center.x - mirror_point.y, center.y + mirror_point.x};
-	mirrored_points[7] = (Point){center.x - mirror_point.y, center.y - mirror_point.x};
+	mirrored_points[0] = (point_t){center.x + mirror_point.x, center.y + mirror_point.y};
+	mirrored_points[1] = (point_t){center.x + mirror_point.x, center.y - mirror_point.y};
+	mirrored_points[2] = (point_t){center.x - mirror_point.x, center.y + mirror_point.y};
+	mirrored_points[3] = (point_t){center.x - mirror_point.x, center.y - mirror_point.y};
+	mirrored_points[4] = (point_t){center.x + mirror_point.y, center.y + mirror_point.x};
+	mirrored_points[5] = (point_t){center.x + mirror_point.y, center.y - mirror_point.x};
+	mirrored_points[6] = (point_t){center.x - mirror_point.y, center.y + mirror_point.x};
+	mirrored_points[7] = (point_t){center.x - mirror_point.y, center.y - mirror_point.x};
 	for (int i = 0; i < 8; i++) {
 		if (!add_pixel_to_array(pixels, mirrored_points[i], color)) {
 			return 0;
@@ -19,7 +19,7 @@ static int plot_octants(PixelList *pixels, Point center, Point mirror_point, Col
 	return 1;
 }
 
-int draw_circle(PixelList *pixels, Point center, int radius, Color color, int thickness, int fill) {
+int draw_circle(pixel_list_t *pixels, point_t center, int radius, color_t color, int thickness, int fill) {
 	// midpoint circle algorithm with two passes and then a scanline fill if needed
 	int x = 0;
 	// if we are filling and we have a thickness we don't need to draw inner circle
@@ -31,13 +31,13 @@ int draw_circle(PixelList *pixels, Point center, int radius, Color color, int th
 	while (x <= y) {
 		if (fill) {
 			for (int y_temp = x; y_temp <= y; y_temp++) {
-				if (!plot_octants(pixels, center, (Point){x, y_temp}, color)) {
+				if (!plot_octants(pixels, center, (point_t){x, y_temp}, color)) {
 					pixels->count = pixel_count;
 					return 0;
 				}
 			}
 		} else {
-			if (!plot_octants(pixels, center, (Point){x, y}, color)) {
+			if (!plot_octants(pixels, center, (point_t){x, y}, color)) {
 				pixels->count = pixel_count;
 				return 0;
 			}
@@ -66,7 +66,7 @@ int draw_circle(PixelList *pixels, Point center, int radius, Color color, int th
 		int err1 = 1 - radius;
 		int err2 = 1 - (radius + thickness);
 		for (int y = y1; y <= y2; y++) {
-			if (!plot_octants(pixels, center, (Point){0, y}, color)) {
+			if (!plot_octants(pixels, center, (point_t){0, y}, color)) {
 				pixels->count = pixel_count;
 				return 0;
 			}
@@ -97,7 +97,7 @@ int draw_circle(PixelList *pixels, Point center, int radius, Color color, int th
 				start_y = y1;
 			}
 			for (int y = start_y; y <= y2; y++) {
-				if (!plot_octants(pixels, center, (Point){x2, y}, color)) {
+				if (!plot_octants(pixels, center, (point_t){x2, y}, color)) {
 					pixels->count = pixel_count;
 					return 0;
 				}

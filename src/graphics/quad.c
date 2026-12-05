@@ -1,7 +1,7 @@
 #include "graphics/quad.h"
 
-int fill_quad(PixelList *pixels, Point corners[4], Color color) {	
-	ScanEdge edges[4];
+int fill_quad(pixel_list_t *pixels, point_t corners[4], color_t color) {	
+	scan_edge_t edges[4];
 	int edge_count = 0;
 	float top_y = corners[0].y;
 	float bottom_y = corners[0].y;
@@ -10,8 +10,8 @@ int fill_quad(PixelList *pixels, Point corners[4], Color color) {
 
 	for (int i = 0; i < 4; i++) {
 		// loop through pairs of points to construct edges
-		Point a = corners[i];
-		Point b = corners[(i + 1) % 4];
+		point_t a = corners[i];
+		point_t b = corners[(i + 1) % 4];
 
 		if (a.y == b.y) {
 			// we don't care abt this edge
@@ -19,14 +19,14 @@ int fill_quad(PixelList *pixels, Point corners[4], Color color) {
 		}
 
 		if (a.y > b.y) {
-			Point temp = a;
+			point_t temp = a;
 			a = b;
 			b = temp;
 		}
 		
 		float dx = (float)b.x - (float)a.x;
 		float dy = (float)b.y - (float)a.y;		
-		edges[edge_count] = (ScanEdge){a, b.y, dx / dy};
+		edges[edge_count] = (scan_edge_t){a, b.y, dx / dy};
 		edge_count++;
 
 		if (a.y < top_y) {
@@ -42,7 +42,7 @@ int fill_quad(PixelList *pixels, Point corners[4], Color color) {
 		float left = 100000.0f; // arbitrarily large
 		float right = 0.0f;
 		for (int i = 0; i < edge_count; i++) { 
-			ScanEdge *edge = &edges[i];
+			scan_edge_t *edge = &edges[i];
 			if (y < edge->top.y || y >= edge->bottom_y) {
 				continue;
 			}
@@ -57,7 +57,7 @@ int fill_quad(PixelList *pixels, Point corners[4], Color color) {
 		}
 
 		for (int x = left; x < right; x++) {
-			if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
+			if (!add_pixel_to_array(pixels, (point_t){x, y}, color)) {
 				pixels->count = pixel_count;
 				return 0;
 			}

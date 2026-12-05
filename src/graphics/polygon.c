@@ -1,20 +1,20 @@
 #include "graphics/polygon.h"
 
-int draw_polygon_center(PixelList *pixels, Point center, int num_sides, int circumradius, Color color, int thickness, int fill) {
+int draw_polygon_center(pixel_list_t *pixels, point_t center, int num_sides, int circumradius, color_t color, int thickness, int fill) {
 	// TODO: Fix thicker lines not being drawn correctly at vertices
 	// we just need to calculate each point and then draw lines between them
-	Point vertices[num_sides];
+	point_t vertices[num_sides];
 	float angle_mult = (4.0f * HALF_PI) / num_sides;
 	for (int i = 1; i <= num_sides; i++) {
 		float angle = angle_mult * i;
 		int y = (int)(sin(angle) * circumradius + center.y);
 		int x = (int)(sin(angle + HALF_PI) * circumradius + center.x);
-		vertices[i - 1] = (Point){x, y};
+		vertices[i - 1] = (point_t){x, y};
 	}	
 	return draw_polygon_vertices(pixels, vertices, num_sides, color, thickness, fill);
 }
 
-int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Color color, int thickness, int fill) {
+int draw_polygon_vertices(pixel_list_t *pixels, point_t *vertices, int num_sides, color_t color, int thickness, int fill) {
 	int pixel_count = pixels->count;
 
 	for (int i = 0; i < num_sides; i++) {
@@ -25,15 +25,15 @@ int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Col
 	}
 
 	if (fill) {	
-		ScanEdge edges[num_sides];
+		scan_edge_t edges[num_sides];
 		int edge_count = 0;
 		float top_y = vertices[0].y;
 		float bottom_y = vertices[0].y;
 
 		for (int i = 0; i < num_sides; i++) {
 			// loop through pairs of points to construct edges
-			Point a = vertices[i];
-			Point b = vertices[(i + 1) % num_sides];
+			point_t a = vertices[i];
+			point_t b = vertices[(i + 1) % num_sides];
 
 			if (a.y == b.y) {
 				// we don't care abt this edge
@@ -41,14 +41,14 @@ int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Col
 			}
 
 			if (a.y > b.y) {
-				Point temp = a;
+				point_t temp = a;
 				a = b;
 				b = temp;
 			}
 			
 			float dx = (float)b.x - (float)a.x;
 			float dy = (float)b.y - (float)a.y;		
-			edges[edge_count] = (ScanEdge){a, b.y, dx / dy};
+			edges[edge_count] = (scan_edge_t){a, b.y, dx / dy};
 			edge_count++;
 
 			if (a.y < top_y) {
@@ -64,7 +64,7 @@ int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Col
 			float left = 100000.0f; // arbitrarily large
 			float right = 0.0f;
 			for (int i = 0; i < edge_count; i++) { 
-				ScanEdge *edge = &edges[i];
+				scan_edge_t *edge = &edges[i];
 				if (y < edge->top.y || y >= edge->bottom_y) {
 					continue;
 				}
@@ -79,7 +79,7 @@ int draw_polygon_vertices(PixelList *pixels, Point *vertices, int num_sides, Col
 			}
 			
 			for (int x = left; x < right; x++) {
-				if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
+				if (!add_pixel_to_array(pixels, (point_t){x, y}, color)) {
 					pixels->count = pixel_count;
 					return 0;
 				}

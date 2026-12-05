@@ -13,7 +13,7 @@ void game_tick(gamestate_t *state, sprites_t *sprites);
 
 
 /*
- * Set the game state to reasonable defaults. FrameBuffer is never
+ * Set the game state to reasonable defaults. framebuffer_t is never
  * touched.
  *
  * @param state pointer to current game state

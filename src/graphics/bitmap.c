@@ -1,6 +1,6 @@
 #include "graphics/bitmap.h"
 
-int draw_bitmap(PixelList *pixels, Bitmap *bitmap, Point loc, Color color, uint8_t scale) {
+int draw_bitmap(pixel_list_t *pixels, bitmap_t *bitmap, point_t loc, color_t color, uint8_t scale) {
 	int pixel_count = pixels->count;
 
 	for (uint32_t row = 0; row < bitmap->height; row++) {
@@ -20,7 +20,7 @@ int draw_bitmap(PixelList *pixels, Bitmap *bitmap, Point loc, Color color, uint8
 					int64_t x = start_x + dx;
 					int64_t y = start_y + dy;
 					
-					if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
+					if (!add_pixel_to_array(pixels, (point_t){x, y}, color)) {
 						pixels->count = pixel_count;
 						return 0;
 					}

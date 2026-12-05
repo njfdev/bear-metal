@@ -1,6 +1,6 @@
 #include "graphics/font.h"
 
-int draw_text(PixelList *pixels, char *text, Point loc, Color color, uint8_t scale) {
+int draw_text(pixel_list_t *pixels, char *text, point_t loc, color_t color, uint8_t scale) {
 	int pixel_count = pixels->count;
 	
 	int32_t original_x = loc.x;	
@@ -17,7 +17,7 @@ int draw_text(PixelList *pixels, char *text, Point loc, Color color, uint8_t sca
 			ch = '?';
 		}
 
-		Bitmap glyph = {.data = font[ch - FONT_FIRST], .width = FONT_WIDTH, .height = FONT_HEIGHT, .stride = 1};
+		bitmap_t glyph = {.data = font[ch - FONT_FIRST], .width = FONT_WIDTH, .height = FONT_HEIGHT, .stride = 1};
 		if (!draw_bitmap(pixels, &glyph, loc, color, scale)) {
 			pixels->count = pixel_count;
 			return 0;

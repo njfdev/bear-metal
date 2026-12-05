@@ -5,13 +5,13 @@
 #include "game/state.h"
 
 typedef struct {
-	PixelList *bear_standing;
-	PixelList *bear_ducking;
+	pixel_list_t *bear_standing;
+	pixel_list_t *bear_ducking;
 	
-	PixelList *floor;
+	pixel_list_t *floor;
 		
-	PixelList *beehive;
-	PixelList *bee;
+	pixel_list_t *beehive;
+	pixel_list_t *bee;
 } sprites_t;
 
 sprites_t *create_pixel_lists(gamestate_t* state);

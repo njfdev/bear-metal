@@ -1,7 +1,7 @@
 #ifndef _STATE_H_
 #define _STATE_H_
 
-#include "graphics/frame_buffer_utils.h"
+#include "graphics/framebuffer.h"
 #include "os/random.h"
 
 static const int BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_DUCKING_HEIGHT = 24, BEAR_DUCKING_VELOCITY = -600;
@@ -39,7 +39,7 @@ typedef struct {
 typedef struct {
   game_phase_t phase;
 
-  FrameBuffer *fb;
+  framebuffer_t *fb;
   random_state_t rng_state;
   float dt;
 

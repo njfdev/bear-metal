@@ -1,6 +1,6 @@
 #include "graphics/line.h"
 
-static int draw_line_bresenham(PixelList *pixels, Point start, Point end, Color color) {
+static int draw_line_bresenham(pixel_list_t *pixels, point_t start, point_t end, color_t color) {
 	int x = (int)start.x;
 	int y = (int)start.y;
 	int dx = (int)(end.x - start.x);
@@ -13,7 +13,7 @@ static int draw_line_bresenham(PixelList *pixels, Point start, Point end, Color 
 	
 	int pixel_count = pixels->count;
 	while (1) {
-		if (!add_pixel_to_array(pixels, (Point){x, y}, color)) {
+		if (!add_pixel_to_array(pixels, (point_t){x, y}, color)) {
 			pixels->count = pixel_count;
 			return 0;
 		}
@@ -37,7 +37,7 @@ static int draw_line_bresenham(PixelList *pixels, Point start, Point end, Color 
 	return 1;
 }
 
-static void find_quad_corners(Point start, Point end, int thickness, Point corners[4]) {	
+static void find_quad_corners(point_t start, point_t end, int thickness, point_t corners[4]) {	
 	int dx = end.x - start.x;
 	int dy = end.y - start.y;
 
@@ -78,15 +78,15 @@ static void find_quad_corners(Point start, Point end, int thickness, Point corne
 		y4 = round(end.y + d * c);
 	}
 
-	corners[0] = (Point){x1, y1};
-	corners[1] = (Point){x2, y2};
-	corners[2] = (Point){x4, y4};
-	corners[3] = (Point){x3, y3};
+	corners[0] = (point_t){x1, y1};
+	corners[1] = (point_t){x2, y2};
+	corners[2] = (point_t){x4, y4};
+	corners[3] = (point_t){x3, y3};
 }
 
-int draw_line(PixelList *pixels, Point start, Point end, Color color, int thickness) {
+int draw_line(pixel_list_t *pixels, point_t start, point_t end, color_t color, int thickness) {
 	if (thickness > 1) {
-		Point corners[4]; 
+		point_t corners[4]; 
 		find_quad_corners(start, end, thickness, corners);
 		return fill_quad(pixels, corners, color);
 	} else {

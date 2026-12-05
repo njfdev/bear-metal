@@ -9,7 +9,7 @@ static volatile uint32_t total_millis = 0;
 INTERRUPT_ENTRY(timer_int)
 void timer_int() {
 	total_millis+=1;
-	// draw_text(&fb, "Named Interrupt!!", (Point){200, 20*count}, WHITE, 1);
+	// draw_text(&fb, "Named Interrupt!!", (point_t){200, 20*count}, WHITE, 1);
 	
 	// end of interrupt
 	outb(0x20, 0x20);

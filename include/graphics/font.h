@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include "frame_buffer_utils.h"
+#include "framebuffer.h"
 #include "bitmap.h"
 
 // define some constants
@@ -304,13 +304,13 @@ static const uint8_t font[95][FONT_HEIGHT] = {
 /*
 * A function to draw a string of text to the screen
 *
-* @param pixels - A pointer to a PixelList
+* @param pixels - A pointer to a pixel_list_t
 * @param text - A C-String of text to drawn
-* @param loc - The starting Point of the text (upper left corner of first char)
-* @param color - The Color of the text
+* @param loc - The starting point_t of the text (upper left corner of first char)
+* @param color - The color_t of the text
 * @param scale - The scale of the text (default is 8x16px)
 * @return int - 1 on success, 0 on failure
 */
-int draw_text(PixelList *pixels, char *text, Point loc, Color color, uint8_t scale);
+int draw_text(pixel_list_t *pixels, char *text, point_t loc, color_t color, uint8_t scale);
 
 #endif

@@ -1,8 +1,22 @@
-#include "graphics/frame_buffer_utils.h"
+#include "graphics/framebuffer.h"
 #include "os/alloc.h"
 #include "utils/asm.h"
 
-uint32_t pack_color(Color color, FrameBuffer *fb) {
+framebuffer_t init_framebuffer(multiboot_info_t *mb_info) {
+	framebuffer_t fb = (framebuffer_t) {
+		.back_buffer = (uint32_t*)malloc(640*480*4),
+		.live_buffer = (uint32_t*)mb_info->framebuffer_addr,
+		.width = mb_info->framebuffer_width,
+		.height = mb_info->framebuffer_height,
+		.red_shift = 16,
+		.green_shift = 8,
+		.blue_shift = 0,
+		.alpha_shift = 24
+	};
+	return fb;
+}
+
+uint32_t pack_color(color_t color, framebuffer_t *fb) {
 	// cast everything to 32 bit ints
 	uint32_t red = (uint32_t)color.r;
 	uint32_t green = (uint32_t)color.g;
@@ -16,11 +30,11 @@ uint32_t pack_color(Color color, FrameBuffer *fb) {
 		alpha << fb->alpha_shift);
 }
 
-void put_pixel(FrameBuffer *fb, Point point, Color color) {
+void put_pixel(framebuffer_t *fb, point_t point, color_t color) {
 	put_pixel_pre_packed(fb, point, pack_color(color, fb));
 }
 
-void put_pixel_pre_packed(FrameBuffer *fb, Point point, uint32_t color) {
+void put_pixel_pre_packed(framebuffer_t *fb, point_t point, uint32_t color) {
 	// ignore any pixels that are not on the screen
 	if ((point.x < 0 || point.x >= fb->width) || (point.y < 0 || point.y >= fb->height)) {
 		return;
@@ -32,7 +46,7 @@ void put_pixel_pre_packed(FrameBuffer *fb, Point point, uint32_t color) {
 	*pixel = color; // this is just a small optimization so that we don't have to always repeatedly pack the same color
 }
 
-void clear_screen(FrameBuffer *fb, Color color) {
+void clear_screen(framebuffer_t *fb, color_t color) {
 	uint32_t packed_color = pack_color(color, fb);
 
 	uint32_t height = fb->height;
@@ -48,17 +62,17 @@ void clear_screen(FrameBuffer *fb, Color color) {
 
 }
 
-void draw_pixel_array_at(FrameBuffer *fb, DrawItem *item) {
-	PixelList *pixels = item->shape;
+void draw_pixel_array_at(framebuffer_t *fb, draw_item_t *item) {
+	pixel_list_t *pixels = item->shape;
 	if (pixels->count == 0) {
 		return;
 	}
-	Color prev = pixels->pixels[0].color;
+	color_t prev = pixels->pixels[0].color;
 	uint32_t packed_prev = pack_color(prev, fb);
 	for (int i = 0; i < pixels->count; i++) {
-		Color color = pixels->pixels[i].color;
+		color_t color = pixels->pixels[i].color;
 		// check if the color is the same -- start with alpha since most likely to be different
-		Point shifted = (Point){pixels->pixels[i].pixel.x + item->origin.x, pixels->pixels[i].pixel.y + item->origin.y};
+		point_t shifted = (point_t){pixels->pixels[i].pixel.x + item->origin.x, pixels->pixels[i].pixel.y + item->origin.y};
 		if (color.a == prev.a && color.r == prev.r && color.g == prev.g && color.b == prev.b) {
 			put_pixel_pre_packed(fb, shifted, packed_prev);
 		} else {
@@ -69,46 +83,46 @@ void draw_pixel_array_at(FrameBuffer *fb, DrawItem *item) {
 	}
 }
 
-void draw_pixel_array(FrameBuffer *fb, PixelList *pixels) {
-	DrawItem item = (DrawItem){.shape = pixels, .origin = (Point){0, 0}};
+void draw_pixel_array(framebuffer_t *fb, pixel_list_t *pixels) {
+	draw_item_t item = (draw_item_t){.shape = pixels, .origin = (point_t){0, 0}};
 	draw_pixel_array_at(fb, &item); // just draw with origin at 0, 0
 }
 
-void draw_scene(FrameBuffer *fb, Color background, DrawItem *items, size_t count) {
+void draw_scene(framebuffer_t *fb, color_t background, draw_item_t *items, size_t count) {
 	clear_screen(fb, background);
 	for (int i = 0; i < count; i++) {
 		draw_pixel_array_at(fb, &(items[i]));
 	}
 }
 
-void clear_pixel_array(PixelList *pixels) {
+void clear_pixel_array(pixel_list_t *pixels) {
 	pixels->count = 0;
 }
 
-int add_pixel_to_array(PixelList *pixels, Point point, Color color) {
+int add_pixel_to_array(pixel_list_t *pixels, point_t point, color_t color) {
 	if (pixels->count >= pixels->capacity) {
 		// we need to realloc to increase the size here
-		Pixel *temp = realloc(pixels->pixels, 2 * pixels->capacity * sizeof(Pixel));
+		pixel_t *temp = realloc(pixels->pixels, 2 * pixels->capacity * sizeof(pixel_t));
 		if (temp == NULL) {
 			return 0;
 		}
 		pixels->pixels = temp;
 		pixels->capacity *= 2;
 	}
-	Pixel pixel = (Pixel){.pixel = point, .color = color};
+	pixel_t pixel = (pixel_t){.pixel = point, .color = color};
 	pixels->pixels[pixels->count] = pixel;
 	pixels->count++;
 	return 1;
 }
 
-void swap_framebuffer(FrameBuffer *fb) {
+void swap_framebuffer(framebuffer_t *fb) {
 	uint32_t len = fb->width*fb->height;
 	for (uint32_t i = 0; i < len; i++) {
 		fb->live_buffer[i] = fb->back_buffer[i];
 	}
 }
 
-void swap_framebuffer_synced(FrameBuffer *fb) {
+void swap_framebuffer_synced(framebuffer_t *fb) {
 	// poll until vga graphics hits v-blank
 	while (!(inb(0x3DA)&0b1000)) {}
 
