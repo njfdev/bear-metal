@@ -1,26 +1,32 @@
 #include "os/alloc.h"
 
-static volatile heap_table_t heap_table;
+static heap_table_t heap_table;
 
 void* malloc(unsigned long n) {
-  uint32_t blocks_needed = (n/HEAP_BLOCK_SIZE)+1;
+  if (n == 0) return 0;
+
+  uint32_t blocks_needed = ((n-1)/HEAP_BLOCK_SIZE)+1;
 
   // search for contiguous number of blocks needed
   uint32_t possible_index = 0;
-  for (int i = possible_index; i < HEAP_TABLE_LENGTH; i++) {
-    // if current block not allocated, try again with next
+  uint32_t blocks_found = 0;
+  for (int i = 0; i < HEAP_TABLE_LENGTH; i++) {
+    // if current block allocated, try again with next
     if (heap_table[i] != 0) {
       possible_index = i+1;
+      blocks_found = 0;
       continue;
     }
 
+    blocks_found++;
+
     // if block allocated and long enough, then we can alloc
-    if (i-possible_index == blocks_needed-1) {
+    if (blocks_found == blocks_needed) {
       break;
     }
   }
 
-  if (possible_index >= HEAP_TABLE_LENGTH) {
+  if (possible_index >= HEAP_TABLE_LENGTH || blocks_found < blocks_needed) {
     return 0; // nullptr
   }
 
@@ -31,7 +37,7 @@ void* malloc(unsigned long n) {
   }
 
   // set everything to 0
-  for (int i = address; i < address+n; i++)
+  for (int i = 0; i < n; i++)
     *((char*)(address+i)) = 0;
 
   return (void*) address;
@@ -51,6 +57,11 @@ void* realloc(void* orig, unsigned long n) {
   }
 
   void* new = malloc(n);
+
+  if (new == 0) {
+    free(orig);
+    return 0;
+  }
 
   uint32_t orig_bytes = orig_block_count * HEAP_BLOCK_SIZE;
   uint32_t bytes_to_copy = orig_bytes <= n ? orig_bytes : n;

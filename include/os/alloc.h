@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // 127 MiB of heap space
-#define HEAP_START 0x01000000
+#define HEAP_START 0x00400000
 #define HEAP_END 0x07000000
 #define HEAP_BLOCK_SIZE 0x1000
 #define HEAP_TABLE_LENGTH (HEAP_END-HEAP_START)/HEAP_BLOCK_SIZE
