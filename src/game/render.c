@@ -53,6 +53,9 @@ void render_game(gamestate_t *state, sprites_t *sprites){
 
   // now render the whole scene
   draw_scene(state->fb, BLACK, items, drawn_items);
+
+  free(score_pixels);
+  free(message_text_pixels);
 }
 
 
@@ -106,6 +109,12 @@ sprites_t *create_pixel_lists(gamestate_t* state) {
   draw_bitmap(&obstacle_bee, &BEE, (point_t){0, 0}, WHITE, 1);
   lists[current_count] = obstacle_bee;
   current_count++;
+
+  free(floor_pixels);
+  free(bear_pixels_standing);
+  free(bear_pixels_crouching);
+  free(obstacle_pixels_beehive);
+  free(obstacle_pixels_bee);
   
   static sprites_t sprites;
   sprites = (sprites_t){.floor = &lists[0], .bear_standing = &lists[1], .bear_ducking = &lists[2], .beehive = &lists[3], .bee = &lists[4]};
