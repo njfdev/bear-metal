@@ -9,7 +9,7 @@
 
 
 void render_game(gamestate_t *state, sprites_t *sprites){
-  draw_item_t items[1 + 1 + 1 + 1 + state->obstacles_count]; // character, floor, score, title text, and obstacles
+  draw_item_t items[1 + 1 + 1 + 1 + 1 + state->obstacles_count]; // character, floor, score, title text, control text, and obstacles
   size_t drawn_items = 0;
 
   // render score
@@ -51,6 +51,10 @@ void render_game(gamestate_t *state, sprites_t *sprites){
     drawn_items++;
   }
 
+  // draw control text
+  items[drawn_items] = (draw_item_t){.shape = sprites->control_text, .origin = (point_t){25, 400}};
+  drawn_items++;
+
   // now render the whole scene
   draw_scene(state->fb, BLACK, items, drawn_items);
 
@@ -60,7 +64,7 @@ void render_game(gamestate_t *state, sprites_t *sprites){
 
 
 sprites_t *create_pixel_lists(gamestate_t* state) {
-  static pixel_list_t lists[5];
+  static pixel_list_t lists[6];
   size_t current_count = 0;
   // create floor
   pixel_t *floor_pixels = malloc(sizeof(pixel_t));
@@ -110,13 +114,24 @@ sprites_t *create_pixel_lists(gamestate_t* state) {
   lists[current_count] = obstacle_bee;
   current_count++;
 
+  // create controls text
+  pixel_t *control_text_pixels = malloc(sizeof(pixel_t));
+  if (control_text_pixels == NULL) {
+    return NULL;
+  }
+  pixel_list_t control_text = (pixel_list_t){.pixels = control_text_pixels, .count = 0, .capacity = 1};
+  draw_text(&control_text, "Up arrow - Jump      Down arrow - duck      Enter - respawn", (point_t){0, 0}, WHITE, 1);
+  lists[current_count] = control_text;
+  current_count++;
+
   free(floor_pixels);
   free(bear_pixels_standing);
   free(bear_pixels_crouching);
   free(obstacle_pixels_beehive);
   free(obstacle_pixels_bee);
+  free(control_text_pixels);
   
   static sprites_t sprites;
-  sprites = (sprites_t){.floor = &lists[0], .bear_standing = &lists[1], .bear_ducking = &lists[2], .beehive = &lists[3], .bee = &lists[4]};
+  sprites = (sprites_t){.floor = &lists[0], .bear_standing = &lists[1], .bear_ducking = &lists[2], .beehive = &lists[3], .bee = &lists[4], .control_text = &lists[5]};
   return &sprites;
 }

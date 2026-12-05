@@ -12,6 +12,8 @@ typedef struct {
 		
 	pixel_list_t *beehive;
 	pixel_list_t *bee;
+
+	pixel_list_t *control_text;
 } sprites_t;
 
 sprites_t *create_pixel_lists(gamestate_t* state);
