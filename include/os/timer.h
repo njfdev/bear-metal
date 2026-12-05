@@ -3,6 +3,11 @@
 
 #include "os/interrupt.h"
 
+#define PIT_DATA_PORT 0x40
+#define PIT_COMMAND_PORT 0x43
+
+#define PIT_FREQ 1193182
+
 /*
  * Configure the programmable interrupt timer with consistent
  * interrupts every 1 millisecond and automatic handling.

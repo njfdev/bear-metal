@@ -3,6 +3,14 @@
 
 #include "os/interrupt.h"
 
+#define PS2_DATA_PORT 0x60
+#define PS2_CONTROL_PORT 0x64
+
+#define PS2_COMMAND_CONFIG 0x60
+#define PS2_COMMAND_DISABLE_PORT_2 0xa7
+#define PS2_COMMAND_DISABLE_PORT_1 0xad
+#define PS2_COMMAND_ENABLE_PORT_1 0xae
+
 typedef enum {
   Up = 0,
   Down = 1,

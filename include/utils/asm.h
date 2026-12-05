@@ -10,7 +10,7 @@
  * @param port hardware IO port
 */
 __attribute__((__no_caller_saved_registers__))
-void outb(uint8_t value, uint16_t port);
+void outb(uint16_t port, uint8_t value);
 
 /*
  * Call `inb` x86 instruction (read a single byte from a hardware IO port)

@@ -33,12 +33,13 @@ void init_descriptors(gdt_t gdt[256], idt_t idt[256]) {
 }
 
 void set_gdt(gdt_t *gdt, uint8_t access) {
+	// set access for all of RAM, 
 	*gdt = (gdt_t) {
 		.limit_lower = 0xffff,
 		.base_lower = 0,
 		.base_middle = 0,
 		.access = access,
-		.limit_upper_and_flags = (0xc0) + 0xf,
+		.limit_upper_and_flags = (0xc0) + 0xf, // 0xc0 flag to use 4 KiB pages and 32-bit mode
 		.base_upper = 0
 	};
 }

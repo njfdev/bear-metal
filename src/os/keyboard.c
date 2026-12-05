@@ -9,7 +9,7 @@ static volatile uint8_t last_byte = 0;
 INTERRUPT_ENTRY(keyboard_int)
 void keyboard_int() {
   // read byte
-  uint8_t byte = inb(0x60);
+  uint8_t byte = inb(PS2_DATA_PORT);
 
   if (byte != 0xE0 && last_byte == 0xE0) {
     switch (byte) {
@@ -54,35 +54,31 @@ void keyboard_int() {
   last_byte = byte;
 
 	// end of interrupt
-	outb(0x20, 0x20);
+	outb(PIC_COMMAND_PORT, PIC_COMMAND_EOI);
 }
 
 void keyboard_init(idt_t *idt) {
   cli();
 
-  // setup interrupt 0x21 (IRQ 1)
-  set_idt(idt+0x21, keyboard_int_entry);
+  // setup IRQ2 interrupt handler
+  set_idt(idt+PIC_INTERRUPT_OFFSET+1, keyboard_int_entry);
 
   // disable PS/2 device 1 and 2
-  outb(0xad, 0x64);
-  outb(0xa7, 0x64);
+  outb(PS2_CONTROL_PORT, PS2_COMMAND_DISABLE_PORT_1);
+  outb(PS2_CONTROL_PORT, PS2_COMMAND_DISABLE_PORT_2);
 
   // from now on only device 1 is configured (keyboard)
 
   // flush buffer by reading from it
-  inb(0x60);
-  
-  // read current controller byte
-  // outb(0x20, 0x64);
-  // uint8_t controller_config_byte = inb(0x64);
+  inb(PS2_DATA_PORT);
 
   // update config byte to enable device 1
   uint8_t controller_config_byte = 0b01100101;
-  outb(0x60, 0x64);
-  outb(controller_config_byte, 0x64);
+  outb(PS2_CONTROL_PORT, PS2_COMMAND_CONFIG);
+  outb(PS2_CONTROL_PORT, controller_config_byte);
 
   // enable device 1
-  outb(0xae, 0x64);
+  outb(PS2_CONTROL_PORT, PS2_COMMAND_ENABLE_PORT_1);
 
   sti();
 }

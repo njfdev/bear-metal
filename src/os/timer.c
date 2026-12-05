@@ -2,35 +2,29 @@
 #include "os/interrupt.h"
 #include "os/timer.h"
 
-const unsigned int pit_divisor = 1193182/1000; // triggers at 1000hz
-
 static volatile uint32_t total_millis = 0;
 
 INTERRUPT_ENTRY(timer_int)
 void timer_int() {
 	total_millis+=1;
-	// draw_text(&fb, "Named Interrupt!!", (point_t){200, 20*count}, WHITE, 1);
 	
 	// end of interrupt
-	outb(0x20, 0x20);
+	outb(PIC_COMMAND_PORT, PIC_COMMAND_EOI);
 }
 
 void timer_init(idt_t *idt) {
-  // setup interrupt 0x20
-  set_idt(idt+0x20, timer_int_entry);
+  // setup IRQ1 interrupt handler
+  set_idt(idt+PIC_INTERRUPT_OFFSET, timer_int_entry);
 
   cli();
 
-  // init PIC one
-  outb(0x11, 0x20);
-  outb(0x20, 0x21); // set master PIC offset to 0x20
-  outb(0, 0x21);
-  outb(1, 0x21); // use 8086 mode
-
 	// setup 1000 hz timer on channel 0 of PIT
-	outb(0x06, 0x43);
-	outb(pit_divisor&0xff, 0x40);
-	outb(pit_divisor>>8, 0x40);
+  uint16_t pit_divisor = PIT_FREQ/1000;
+	outb(PIT_COMMAND_PORT, 0b00000110); // channel 0 with square wave generator (mode 3)
+
+  // send lower and upper bytes of pit_divisor
+	outb(PIT_DATA_PORT, pit_divisor&0xff);
+	outb(PIT_DATA_PORT, pit_divisor>>8);
 
   sti();
 }

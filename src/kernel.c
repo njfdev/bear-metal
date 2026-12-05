@@ -15,9 +15,7 @@ void kernel_main(unsigned long magic, multiboot_info_t *info) {
 	init_descriptors(gdt, idt);
 	timer_init(idt);
 	keyboard_init(idt);
-
-  // unmask all IRQ 0 and 1 of PIC
-  outb(0b11111100, 0x21);
+	init_pic(IRQ_1 | IRQ_2); // enable IRQ 1 (timer) and IRQ 2 (keyboard)
 
 	framebuffer_t fb = init_framebuffer(info);
 
