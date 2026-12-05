@@ -15,8 +15,8 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   // render score
   char score_string[19] = "Score: ";
   uint_to_string(state->score, score_string+7, 11);
-  pixel_t *score_pixels = malloc(sizeof(pixel_t) * FONT_WIDTH * FONT_HEIGHT * 8);
-  pixel_list_t score = {.pixels = score_pixels, .count = 0, .capacity = FONT_WIDTH * FONT_HEIGHT * 8};
+  pixel_t *score_pixels = malloc(sizeof(pixel_t) * 1024);
+  pixel_list_t score = {.pixels = score_pixels, .count = 0, .capacity = 1024};
   draw_text(&score, score_string, (point_t){0, 0}, WHITE, 1);
   items[drawn_items] = (draw_item_t){.shape = &score, .origin = (point_t){state->fb->width / 2 - 50, 50}}; 
   drawn_items++; 
@@ -54,8 +54,8 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   // now render the whole scene
   draw_scene(state->fb, BLACK, items, drawn_items);
 
-  free(score_pixels);
-  free(message_text_pixels);
+  free(score.pixels);
+  free(message_text.pixels);
 }
 
 
