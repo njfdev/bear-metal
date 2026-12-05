@@ -1,15 +1,8 @@
-#ifndef _DESCRIPTORS_H_
-#define _DESCRIPTORS_H_
+#ifndef _DESCRIPTOR_H_
+#define _DESCRIPTOR_H_
 
+#include "os/interrupt.h"
 #include <stdint.h>
-
-// macro to create a <name>_entry into the macro
-#define INTERRUPT_ENTRY(name) \
-__attribute__((naked)) void name##_entry() { \
-  __asm__ volatile ("call " #name); \
-  __asm__ volatile ("iret"); \
-} \
-__attribute__((no_caller_saved_registers)) // this prevents the following C handler from corrupting existing state
 
 typedef struct {
 	uint16_t limit;
@@ -24,14 +17,6 @@ typedef struct {
 	uint8_t limit_upper_and_flags;
 	uint8_t base_upper;
 } __attribute__((packed)) gdt_t;
-
-typedef struct {
-	uint16_t offset_low;
-	uint16_t selector;
-	uint8_t unused;
-	uint8_t attributes;
-	uint16_t offset_high;
-} __attribute__((packed)) idt_t;
 
 
 /* 
@@ -53,14 +38,5 @@ void init_descriptors(gdt_t gdt[256], idt_t idt[256]);
  * @param access Access byte as described by https://wiki.osdev.org/Global_Descriptor_Table#Segment_Descriptor
 */
 void set_gdt(gdt_t *gdt, uint8_t access);
-
-/*
- * Sets an IDT entry as an interrupt gate type (0x8e) pointing
- * to a given interrupt handler function.
- * 
- * @param idt Pointer to the IDT entry to set
- * @param handler Interrupt handler function
-*/
-void set_idt(idt_t *idt, void handler(void));
 
 #endif

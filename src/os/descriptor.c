@@ -1,4 +1,5 @@
-#include "os/descriptors.h"
+#include "os/descriptor.h"
+#include "os/interrupt.h"
 
 void init_descriptors(gdt_t gdt[256], idt_t idt[256]) {
 	// setup GDT for data segment
@@ -39,14 +40,5 @@ void set_gdt(gdt_t *gdt, uint8_t access) {
 		.access = access,
 		.limit_upper_and_flags = (0xc0) + 0xf,
 		.base_upper = 0
-	};
-}
-
-void set_idt(idt_t *idt, void handler_entry(void)) {
-	*idt = (idt_t) {
-		.offset_low = (uint32_t)handler_entry & 0xffff,
-		.selector = 0x10,	// points to GDP entry 2 (the text section)
-		.attributes = 0x8e,	// interrupt gate type
-		.offset_high = (uint32_t)handler_entry >> 16,
 	};
 }

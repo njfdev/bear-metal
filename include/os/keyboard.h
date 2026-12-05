@@ -1,7 +1,7 @@
 #ifndef _KEYBOARD_H_
 #define _KEYBOARD_H_
 
-#include "descriptors.h"
+#include "os/interrupt.h"
 
 typedef enum {
   Up = 0,
