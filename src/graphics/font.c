@@ -288,8 +288,11 @@ const uint8_t font[95][FONT_HEIGHT] = {
 	}
 };
 
-int draw_text(pixel_list_t *pixels, char *text, point_t loc, color_t color, uint8_t scale) {
-	int pixel_count = pixels->count;
+pixel_list_t* draw_text(char *text, point_t loc, color_t color, uint8_t scale) {
+	pixel_list_t *pixels = pixel_list_create();
+	if (pixels == NULL) {
+		return NULL;
+	}
 	
 	int32_t original_x = loc.x;	
 	for (char *p = text; *p != '\0'; p++) {
@@ -306,13 +309,14 @@ int draw_text(pixel_list_t *pixels, char *text, point_t loc, color_t color, uint
 		}
 
 		bitmap_t glyph = {.data = font[ch - FONT_FIRST], .width = FONT_WIDTH, .height = FONT_HEIGHT, .stride = 1};
-		if (!draw_bitmap(pixels, &glyph, loc, color, scale)) {
-			pixels->count = pixel_count;
-			return 0;
+		if (!draw_bitmap_existing(pixels, &glyph, loc, color, scale)) {
+			pixel_list_destroy(pixels);
+			return NULL;
 		}
 		
 		// update position by adding FONT_WIDTH and 2px padding
 		loc.x += (FONT_WIDTH + 2) * scale;		
 	}
-	return 1;
+
+	return pixels;
 }

@@ -35,5 +35,12 @@ void run_game(framebuffer_t *fb) {
     state.dt = (cur-last_millis)/1000.0;
     last_millis = cur;
   }
+
+  pixel_list_destroy(sprites->bear_standing);
+  pixel_list_destroy(sprites->bear_ducking);
+  pixel_list_destroy(sprites->floor);
+  pixel_list_destroy(sprites->beehive);
+  pixel_list_destroy(sprites->bee);
+  pixel_list_destroy(sprites->control_text);
 }
 

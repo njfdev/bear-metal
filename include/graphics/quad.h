@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "framebuffer.h"
 #include "utils/math.h"
+#include "os/alloc.h"
 
 typedef struct {
 	point_t top;
@@ -15,11 +16,10 @@ typedef struct {
 /*
 * A function to fill in a quadrilaterial defined by the 4 corner points
 *
-* @param pixels - A pixel_list_t to add pixels to
 * @param corners - A list of 4 point_ts representing the corners of the quadrilateral
 * @param color - The color_t of the quadrilateral
-* @return int - 1 on success, 0 on failure
+* @return pixel_list_t - A pointer to the created pixel_list_t
 */
-int fill_quad(pixel_list_t *pixels, point_t corners[4], color_t color);
+pixel_list_t* fill_quad(point_t corners[4], color_t color);
 
 #endif

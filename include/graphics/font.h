@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "framebuffer.h"
 #include "bitmap.h"
+#include "os/alloc.h"
 
 // define some constants
 #define FONT_FIRST 32
@@ -23,8 +24,8 @@ extern const uint8_t font[95][FONT_HEIGHT];
 * @param loc - The starting point_t of the text (upper left corner of first char)
 * @param color - The color_t of the text
 * @param scale - The scale of the text (default is 8x16px)
-* @return int - 1 on success, 0 on failure
+* @return pixel_list_t* - A pointer to the created pixel_list_t
 */
-int draw_text(pixel_list_t *pixels, char *text, point_t loc, color_t color, uint8_t scale);
+pixel_list_t* draw_text(char *text, point_t loc, color_t color, uint8_t scale);
 
 #endif

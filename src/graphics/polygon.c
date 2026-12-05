@@ -1,6 +1,6 @@
 #include "graphics/polygon.h"
 
-int draw_polygon_center(pixel_list_t *pixels, point_t center, int num_sides, int circumradius, color_t color, int thickness, int fill) {
+pixel_list_t* draw_polygon_center(point_t center, int num_sides, int circumradius, color_t color, int thickness, int fill) {
 	// TODO: Fix thicker lines not being drawn correctly at vertices
 	// we just need to calculate each point and then draw lines between them
 	point_t vertices[num_sides];
@@ -11,16 +11,21 @@ int draw_polygon_center(pixel_list_t *pixels, point_t center, int num_sides, int
 		int x = (int)(sin(angle + HALF_PI) * circumradius + center.x);
 		vertices[i - 1] = (point_t){x, y};
 	}	
-	return draw_polygon_vertices(pixels, vertices, num_sides, color, thickness, fill);
+	return draw_polygon_vertices(vertices, num_sides, color, thickness, fill);
 }
 
-int draw_polygon_vertices(pixel_list_t *pixels, point_t *vertices, int num_sides, color_t color, int thickness, int fill) {
+pixel_list_t* draw_polygon_vertices(point_t *vertices, int num_sides, color_t color, int thickness, int fill) {
+	pixel_list_t *pixels = pixel_list_create();
+	if (pixels == NULL) {
+		return NULL;
+	}
+
 	int pixel_count = pixels->count;
 
 	for (int i = 0; i < num_sides; i++) {
-		if (!draw_line(pixels, vertices[i], vertices [(i + 1) % num_sides], color, thickness)) {
-			pixels->count = pixel_count;
-			return 0;
+		if (!draw_line(vertices[i], vertices [(i + 1) % num_sides], color, thickness)) {
+			pixel_list_destroy(pixels);
+			return NULL;
 		}
 	}
 
@@ -80,11 +85,11 @@ int draw_polygon_vertices(pixel_list_t *pixels, point_t *vertices, int num_sides
 			
 			for (int x = left; x < right; x++) {
 				if (!add_pixel_to_array(pixels, (point_t){x, y}, color)) {
-					pixels->count = pixel_count;
-					return 0;
+					pixel_list_destroy(pixels);
+					return NULL;
 				}
 			}
 		}
 	}
-	return 1;
+	return pixels;
 }

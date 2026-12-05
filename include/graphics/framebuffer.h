@@ -2,6 +2,7 @@
 #define _FRAMEBUFFER_H_
 
 #include "os/multiboot.h"
+#include "os/alloc.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -152,5 +153,19 @@ void swap_framebuffer(framebuffer_t* fb);
  * @param fb The framebuffer_t object
 */
 void swap_framebuffer_synced(framebuffer_t* fb);
+
+/*
+* Creates a pixel_list_t
+* 
+* @return pixel_list_t* - A pointer to the pixel_list_t
+*/
+pixel_list_t *pixel_list_create(void);
+
+/*
+* Destroys and frees a pixel_list_t
+*
+* @param pixels - Pointer to the pixel_list_t
+*/
+void pixel_list_destroy(pixel_list_t *pixels);
 
 #endif

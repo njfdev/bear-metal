@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "framebuffer.h"
+#include "os/alloc.h"
 
 typedef struct {
 	const uint8_t *data;
@@ -13,15 +14,26 @@ typedef struct {
 } bitmap_t;
 
 /*
-* A function to draw a bitmap with the upper left corner at the specified point
+* A helper function to draw a bitmap into a specified pixel list
 *
-* @param pixels - A pointer to a pixel_list_t
+* @param pixels - A pointer to the pixel_list_t to draw to
 * @param bitmap - A pointer to the bitmap to be drawn
 * @param loc - A point_t representing where the upper left corner of the bitmap will be drawn
 * @param color - A color_t representing the color of the bitmap
 * @param scale - The scale of the bitmap
-* @return int - 1 on success, 0 on failure
+* @return pixel_list_t* - A pointer to the created pixel_list_t
 */
-int draw_bitmap(pixel_list_t *pixels, const bitmap_t *bitmap, point_t loc, color_t color, uint8_t scale);
+int draw_bitmap_existing(pixel_list_t *pixels, const bitmap_t *bitmap, point_t loc, color_t color, uint8_t scale);
+
+/*
+* A function to draw a bitmap with the upper left corner at the specified point
+*
+* @param bitmap - A pointer to the bitmap to be drawn
+* @param loc - A point_t representing where the upper left corner of the bitmap will be drawn
+* @param color - A color_t representing the color of the bitmap
+* @param scale - The scale of the bitmap
+* @return pixel_list_t* - A pointer to the created pixel_list_t
+*/
+pixel_list_t* draw_bitmap(const bitmap_t *bitmap, point_t loc, color_t color, uint8_t scale);
 
 #endif

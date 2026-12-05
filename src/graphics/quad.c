@@ -1,6 +1,11 @@
 #include "graphics/quad.h"
 
-int fill_quad(pixel_list_t *pixels, point_t corners[4], color_t color) {	
+pixel_list_t* fill_quad(point_t corners[4], color_t color) {	
+	pixel_list_t *pixels = pixel_list_create();
+	if (pixels == NULL) {
+		return NULL;
+	}
+
 	scan_edge_t edges[4];
 	int edge_count = 0;
 	float top_y = corners[0].y;
@@ -58,10 +63,11 @@ int fill_quad(pixel_list_t *pixels, point_t corners[4], color_t color) {
 
 		for (int x = left; x < right; x++) {
 			if (!add_pixel_to_array(pixels, (point_t){x, y}, color)) {
-				pixels->count = pixel_count;
-				return 0;
+				pixel_list_destroy(pixels);
+				return NULL;
 			}
 		}
 	}
-	return 1;
+
+	return pixels;
 }

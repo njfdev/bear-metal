@@ -19,7 +19,12 @@ static int plot_octants(pixel_list_t *pixels, point_t center, point_t mirror_poi
 	return 1;
 }
 
-int draw_circle(pixel_list_t *pixels, point_t center, int radius, color_t color, int thickness, int fill) {
+pixel_list_t* draw_circle(point_t center, int radius, color_t color, int thickness, int fill) {
+	pixel_list_t *pixels = pixel_list_create();
+	if (pixels == NULL) {
+		return NULL;
+	}
+
 	// midpoint circle algorithm with two passes and then a scanline fill if needed
 	int x = 0;
 	// if we are filling and we have a thickness we don't need to draw inner circle
@@ -32,14 +37,14 @@ int draw_circle(pixel_list_t *pixels, point_t center, int radius, color_t color,
 		if (fill) {
 			for (int y_temp = x; y_temp <= y; y_temp++) {
 				if (!plot_octants(pixels, center, (point_t){x, y_temp}, color)) {
-					pixels->count = pixel_count;
-					return 0;
+					pixel_list_destroy(pixels);
+					return NULL;
 				}
 			}
 		} else {
 			if (!plot_octants(pixels, center, (point_t){x, y}, color)) {
-				pixels->count = pixel_count;
-				return 0;
+				pixel_list_destroy(pixels);
+				return NULL;
 			}
 		}
 
@@ -53,7 +58,7 @@ int draw_circle(pixel_list_t *pixels, point_t center, int radius, color_t color,
 	}
 	
 	if (thickness > 1 && fill) {
-		return 1;
+		return pixels;
 	}
 
 	if (thickness > 1) {
@@ -67,8 +72,8 @@ int draw_circle(pixel_list_t *pixels, point_t center, int radius, color_t color,
 		int err2 = 1 - (radius + thickness);
 		for (int y = y1; y <= y2; y++) {
 			if (!plot_octants(pixels, center, (point_t){0, y}, color)) {
-				pixels->count = pixel_count;
-				return 0;
+				pixel_list_destroy(pixels);
+				return NULL;
 			}
 		}
 
@@ -98,11 +103,11 @@ int draw_circle(pixel_list_t *pixels, point_t center, int radius, color_t color,
 			}
 			for (int y = start_y; y <= y2; y++) {
 				if (!plot_octants(pixels, center, (point_t){x2, y}, color)) {
-					pixels->count = pixel_count;
-					return 0;
+					pixel_list_destroy(pixels);
+					return NULL;
 				}
 			}
 		}
 	}
-	return 1;
+	return pixels;
 }

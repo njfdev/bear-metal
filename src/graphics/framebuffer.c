@@ -128,3 +128,27 @@ void swap_framebuffer_synced(framebuffer_t *fb) {
 
 	swap_framebuffer(fb);
 }
+
+pixel_list_t *pixel_list_create(void) {
+	pixel_list_t *pixels = malloc(sizeof(pixel_list_t*));
+	if (pixels == NULL) {
+		return NULL;
+	}
+
+	pixel_t* list = malloc(sizeof(pixel_t));
+	if (list == NULL) {
+		return NULL;
+	}
+
+	*pixels = (pixel_list_t){.pixels = list, .capacity = 1, .count = 0};
+	return pixels;
+}
+
+void pixel_list_destroy(pixel_list_t *pixels) {
+	if (pixels == NULL) {
+		return;
+	}
+
+	free(pixels->pixels);
+	free(pixels);
+}
