@@ -1,6 +1,8 @@
 #ifndef _MATH_UTILS_H
 #define _MATH_UTILS_H
 
+#define HALF_PI 1.5707963267949
+
 /*
 * A function to swap the value of two integers
 *
@@ -90,7 +92,6 @@ static float normalize_angle(float angle);
 * @param angle - The angle (in radians)
 @ @return float - The sine of the angle
 */
-#define HALF_PI 1.5707963267949
 float sin(float angle);
 
 #endif

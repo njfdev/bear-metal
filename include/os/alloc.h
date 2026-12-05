@@ -1,8 +1,9 @@
 #ifndef _ALLOC_H_
 #define _ALLOC_H_
 
-// 127 MiB of heap space
 #include <stdint.h>
+
+// 127 MiB of heap space
 #define HEAP_START 0x01000000
 #define HEAP_END 0x80000000
 #define HEAP_BLOCK_SIZE 0x1000
@@ -28,6 +29,13 @@ void* malloc(unsigned long n);
  * @return new pointer to allocated memory
 */
 void* realloc(void* orig, unsigned long n);
+
+/*
+ * Frees heap memory associated with a previously allocated
+ * pointer.
+ * 
+ * @param mem pointer to free
+*/
 void free(void* mem);
 
 #endif

@@ -3,7 +3,6 @@
 
 #include "os/interrupt.h"
 
-
 /*
  * Configure the programmable interrupt timer with consistent
  * interrupts every 1 millisecond and automatic handling.

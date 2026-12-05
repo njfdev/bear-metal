@@ -4,19 +4,31 @@
 #include "graphics/framebuffer.h"
 #include "os/random.h"
 
-static const int BEAR_X = 80, BEAR_WIDTH = 32, BEAR_STANDING_HEIGHT = 48, BEAR_DUCKING_HEIGHT = 24, BEAR_DUCKING_VELOCITY = -600;
+#define BEAR_X 80
+#define BEAR_WIDTH 32
+#define BEAR_STANDING_HEIGHT 48
+#define BEAR_DUCKING_HEIGHT 24
+#define BEAR_DUCKING_VELOCITY -600
 
-static const int OBSTACLE_WIDTH = 32, OBSTACLE_HEIGHT = 32, OBSTACLE_Y_INC = 35, BEE_RATIO = 1;
+#define OBSTACLE_WIDTH 32
+#define OBSTACLE_HEIGHT 32
+#define OBSTACLE_Y_INC 35
+#define BEE_RATIO 1 // TODO: add low vs. high BEE ratio
 
-static const float HITBOX_REDUCTION = 0.75; // bear hitbox size ratio compared to sprite size
+#define HITBOX_REDUCTION 0.75 // bear hitbox size ratio compared to sprite size
 
-static const int OBSTACLE_SPAWN_MIN_MILLIS = 500, OBSTACLE_SPAWN_MAX_MILLIS = 1200;
+#define OBSTACLE_SPAWN_MIN_MILLIS 500
+#define OBSTACLE_SPAWN_MAX_MILLIS 1200
 
-static const int GROUND_Y = 200, GROUND_THICKNESS = 2;
+#define GROUND_Y 200
+#define GROUND_THICKNESS 2
 
-static const int GRAVITY = -2500, JUMP_VELOCITY = 700;
+#define GRAVITY -2500
+#define JUMP_VELOCITY 700
 
-static const int START_RUN_VELOCITY = 250, MAX_RUN_VELOCITY = 1500, RUN_VELOCITY_INCREMENT_RATE = 15;
+#define START_RUN_VELOCITY 250
+#define MAX_RUN_VELOCITY 1500
+#define RUN_VELOCITY_INCREMENT_RATE 15
 
 // obstacle type stores its own y value
 typedef enum {

@@ -1,9 +1,15 @@
 #ifndef _INTERRUPT_H_
 #define _INTERRUPT_H_
 
-
-// macro to create a <name>_entry into the macro
 #include <stdint.h>
+
+/*
+ * Macro to create an interrupt entry point named <name>_entry the will
+ * call the <name> function when called. The <name> handler must come immediately
+ * after this macro statement.
+ * 
+ * @param name interrupt handler function name
+*/
 #define INTERRUPT_ENTRY(name) \
 __attribute__((naked)) void name##_entry() { \
   __asm__ volatile ("call " #name); \

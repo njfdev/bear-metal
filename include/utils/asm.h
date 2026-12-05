@@ -3,32 +3,32 @@
 
 #include <stdint.h>
 
+/*
+ * Call `outb` x86 instruction (write a single byte to a hardware IO port)
+ *
+ * @param value byte to write
+ * @param port hardware IO port
+*/
 __attribute__((__no_caller_saved_registers__))
-static inline void outb(uint8_t value, uint16_t port) {
-  asm volatile ("outb %0, %1"
-    :
-    : "a" (value), "Nd" (port)
-    : "memory"  // prevent memory compiler clobbering
-  );
-}
+extern inline void outb(uint8_t value, uint16_t port);
 
+/*
+ * Call `inb` x86 instruction (read a single byte from a hardware IO port)
+ *
+ * @param port hardware IO port
+ * @return byte from IO port
+*/
 __attribute__((__no_caller_saved_registers__))
-static inline uint8_t inb(uint16_t port) {
-  uint8_t val;
-  asm volatile ("inb %1, %0"
-    : "=a" (val)
-    : "Nd" (port)
-    : "memory"  // prevent memory compiler clobbering
-  );
-  return val;
-}
+extern inline uint8_t inb(uint16_t port);
 
-static inline void cli() {
-  asm volatile ("cli");
-}
+/*
+ * Call `cli` x86 instruction (clear interrupt flag)
+*/
+extern inline void cli();
 
-static inline void sti() {
-  asm volatile ("sti");
-}
+/*
+ * Call `sti` x86 instruction (set interrupt flag)
+*/
+extern inline void sti();
 
 #endif
