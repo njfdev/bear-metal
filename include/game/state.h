@@ -11,7 +11,7 @@
 #define BEAR_DUCKING_VELOCITY -600
 
 #define OBSTACLE_WIDTH 32
-#define OBSTACLE_HEIGHT 32
+#define OBSTACLE_HEIGHT 29
 #define OBSTACLE_Y_INC 35
 #define BEE_RATIO 1 // TODO: add low vs. high BEE ratio
 

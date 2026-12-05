@@ -34,9 +34,9 @@ void render_game(gamestate_t *state, sprites_t *sprites){
 
   // draw the bear
   if (state->bear_height == BEAR_DUCKING_HEIGHT) {
-    items[drawn_items] = (draw_item_t){.shape = sprites->bear_ducking, .origin = (point_t){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y - state->bear_y - state->bear_height}};
+    items[drawn_items] = (draw_item_t){.shape = sprites->bear_ducking, .origin = (point_t){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y - state->bear_y - state->bear_height + 1}};
   } else {
-    items[drawn_items] = (draw_item_t){.shape = sprites->bear_standing, .origin = (point_t){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y - state->bear_y - state->bear_height}};
+    items[drawn_items] = (draw_item_t){.shape = sprites->bear_standing, .origin = (point_t){BEAR_X-(BEAR_WIDTH/2.0), GROUND_Y - state->bear_y - state->bear_height + 1}};
   }  
   drawn_items++;
 
@@ -47,7 +47,7 @@ void render_game(gamestate_t *state, sprites_t *sprites){
   // draw obstacles
   for (int i = 0; i < state->obstacles_count; i++) {
     const obstacle_state_t *obs = state->obstacles[i];
-    items[drawn_items] = (draw_item_t){.shape = obs->type == Hive ? sprites->beehive : sprites->bee, .origin = (point_t){(int32_t)(obs->x - OBSTACLE_WIDTH / 2.0f), GROUND_Y - OBSTACLE_HEIGHT - (int32_t)(obs->type)}};
+    items[drawn_items] = (draw_item_t){.shape = obs->type == Hive ? sprites->beehive : sprites->bee, .origin = (point_t){(int32_t)(obs->x - OBSTACLE_WIDTH / 2.0f), GROUND_Y - OBSTACLE_HEIGHT - (int32_t)(obs->type) + 2}};
     drawn_items++;
   }
 
