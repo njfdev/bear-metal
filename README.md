@@ -29,7 +29,9 @@ brew install x86_64-elf-grub qemu xorriso mtools nasm i686-elf-gcc curl
 Install the required packages using `apt`:
 
 ```
-sudo apt install -y qemu-system qemu-utils xorriso mtools clang grub-common grub-efi-amd64-bin make nasm gcc
+sudo apt update
+sudo apt upgrade
+sudo apt install -y qemu-system qemu-utils xorriso mtools clang grub-common grub-efi-amd64-bin make nasm gcc gcc-multilib
 ```
 
 # Running
