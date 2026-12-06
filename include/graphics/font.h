@@ -13,7 +13,7 @@
 #define FONT_WIDTH 8
 #define FONT_HEIGHT 16
 
-// define which pixels in the 8x16 grid should be on for each character (this is genuinely one of the worst things ive ever had to do)
+// define which pixels in the 8x16 grid should be on for each character
 extern const uint8_t font[95][FONT_HEIGHT];
 
 /*

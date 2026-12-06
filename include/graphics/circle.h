@@ -6,7 +6,7 @@
 #include "framebuffer.h"
 
 /*
-* A function to mirror a point to all 8 octants for a circle
+* A helper function to mirror a point to all 8 octants for a circle
 *
 * @param pixels - A pointer to a pixel_list_t
 * @param center - The center point_t of the circle
