@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "graphics/framebuffer.h"
+#include "pixellist.h"
 
 typedef struct {
 	point_t top;

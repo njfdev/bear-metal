@@ -3,6 +3,7 @@
 
 #include "game/sprites.h"
 #include "game/state.h"
+#include "graphics/pixellist.h"
 
 typedef struct {
 	pixel_list_t *bear_standing;

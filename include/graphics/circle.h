@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "framebuffer.h"
+#include "pixellist.h"
 
 /*
 * A helper function to mirror a point to all 8 octants for a circle

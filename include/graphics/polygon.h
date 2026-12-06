@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "framebuffer.h"
+#include "pixellist.h"
 #include "line.h"
 #include "fill.h"
 #include "utils/math.h"

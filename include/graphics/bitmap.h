@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "framebuffer.h"
 #include "os/alloc.h"
+#include "pixellist.h"
 
 typedef struct {
 	const uint8_t *data;

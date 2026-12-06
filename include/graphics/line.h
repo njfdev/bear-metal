@@ -7,6 +7,7 @@
 #include "utils/math.h"
 #include "graphics/fill.h"
 #include "os/alloc.h"
+#include "pixellist.h"
 
 /*
 * A function to draw a 1px wide line with no antialiasing
