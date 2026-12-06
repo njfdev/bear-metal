@@ -1,23 +1,10 @@
 #include "utils/math.h"
 
-void swap_ints(int *a, int *b) {
-	int temp = *a;
-	*a = *b;
-	*b = temp;
-}
-
 float abs(float a) {
 	if (a < 0) {
 		return -a;
 	}
 	return a;
-}
-
-float decimal_part(float a) {
-	if (a < 0) {
-		return -(a - (int)a);
-	}
-	return a - (int)a; 
 }
 
 float inverse_sqrt(float a) {
@@ -52,14 +39,6 @@ int round(float a) {
 	} else {
 		return (int)(a + 0.5);
 	}
-}
-
-int min_int(int a, int b) {
-	return (a > b) ? b : a;
-}
-
-int max_int(int a, int b) {
-	return (a > b) ? a : b;
 }
 
 void uint_to_string(unsigned int val, char *buf, unsigned int buf_len) {

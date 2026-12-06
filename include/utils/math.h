@@ -4,28 +4,12 @@
 #define HALF_PI 1.5707963267949
 
 /*
-* A function to swap the value of two integers
-*
-* @param a - A pointer to the first int
-* @param b - A pointer to the second int
-*/
-void swap_ints(int *a, int *b);
-
-/*
 * Absolute value function
 *
 * @param a - The number to take the absolute value of
 * @return float - The absolute value of a
 */
 float abs(float a);
-
-/*
-* A function to get the decimal part of a float
-*
-* @param a - The number to get the decimal portion of
-* @return float - The decimal portion of a
-*/
-float decimal_part(float a);
 
 /*
 * A function to find the inverse square root of a number
@@ -50,24 +34,6 @@ int sgn(int a);
 * @return int - The rounded number
 */
 int round(float a);
-
-/*
-* A function to get the min of two ints
-*
-* @param a - int 1
-* @param b - int 2
-* @return int - the minimum
-*/
-int min_int(int a, int b);
-
-/*
-* A function to get the max of two ints
-*
-* @param a - int 1
-* @param b - int 2
-* @return int - the maximum
-*/
-int max_int(int a, int b);
 
 /*
  * Converts an unsigned integer to a char* from a buffer.
