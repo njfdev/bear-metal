@@ -11,7 +11,6 @@ framebuffer_t init_framebuffer(multiboot_info_t *mb_info) {
 		.red_shift = 16,
 		.green_shift = 8,
 		.blue_shift = 0,
-		.alpha_shift = 24
 	};
 	return fb;
 }
@@ -21,13 +20,11 @@ uint32_t pack_color(color_t color, framebuffer_t *fb) {
 	uint32_t red = (uint32_t)color.r;
 	uint32_t green = (uint32_t)color.g;
 	uint32_t blue = (uint32_t)color.b;
-	uint32_t alpha = (uint32_t)color.a;
 	
 	// shift each byte to its respective in the final 32 bit color
 	return (red << fb->red_shift |
 		green << fb->green_shift |
-		blue << fb->blue_shift |
-		alpha << fb->alpha_shift);
+		blue << fb->blue_shift);
 }
 
 void put_pixel(framebuffer_t *fb, point_t point, color_t color) {
@@ -71,9 +68,9 @@ void draw_pixel_array_at(framebuffer_t *fb, draw_item_t *item) {
 	uint32_t packed_prev = pack_color(prev, fb);
 	for (int i = 0; i < pixels->count; i++) {
 		color_t color = pixels->pixels[i].color;
-		// check if the color is the same -- start with alpha since most likely to be different
+		// check if the color is the same -- this might not actually be faster but idk
 		point_t shifted = (point_t){pixels->pixels[i].pixel.x + item->origin.x, pixels->pixels[i].pixel.y + item->origin.y};
-		if (color.a == prev.a && color.r == prev.r && color.g == prev.g && color.b == prev.b) {
+		if (color.r == prev.r && color.g == prev.g && color.b == prev.b) {
 			put_pixel_pre_packed(fb, shifted, packed_prev);
 		} else {
 			put_pixel(fb, shifted, color);
