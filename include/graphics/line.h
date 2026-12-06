@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "framebuffer.h"
 #include "utils/math.h"
-#include "quad.h"
+#include "graphics/fill.h"
 #include "os/alloc.h"
 
 /*

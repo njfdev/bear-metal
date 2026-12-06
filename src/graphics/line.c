@@ -4,7 +4,7 @@ static pixel_list_t* draw_line_bresenham(point_t start, point_t end, color_t col
 	pixel_list_t *pixels = pixel_list_create();
 	if (pixels == NULL) {
 		return NULL;
-	};
+	}
 
 	int x = (int)start.x;
 	int y = (int)start.y;
@@ -94,7 +94,13 @@ pixel_list_t* draw_line(point_t start, point_t end, color_t color, int thickness
 	if (thickness > 1) {
 		point_t corners[4]; 
 		find_quad_corners(start, end, thickness, corners);
-		return fill_quad(corners, color);
+		pixel_list_t *pixels = pixel_list_create();
+		if (pixels == NULL) {
+			return NULL;
+		}
+
+		fill_polygon(pixels, corners, 4, color);
+		return pixels;
 	} else {
 		return draw_line_bresenham(start, end, color);
 	}

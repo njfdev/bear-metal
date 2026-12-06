@@ -1,6 +1,6 @@
 #include "game/render.h"
 #include "graphics/framebuffer.h"
-#include "graphics/quad.h"
+#include "graphics/fill.h"
 #include "utils/math.h"
 #include "graphics/font.h"
 #include "os/alloc.h"
@@ -67,9 +67,13 @@ sprites_t *create_pixel_lists(gamestate_t* state) {
   static pixel_list_t* lists[6];
   size_t current_count = 0;
 
-  // create floor
+  // create floor - function is helper so we have to define pixel_list_t manually
   point_t vertices[4] = {(point_t){0, 0}, (point_t){state->fb->width, 0}, (point_t){state->fb->width, GROUND_THICKNESS}, (point_t){0, GROUND_THICKNESS}};
-  pixel_list_t *floor = fill_quad(vertices, WHITE); 
+  pixel_list_t *floor = pixel_list_create();
+  if (floor == NULL) {
+    return NULL;
+  }
+  fill_polygon(floor, vertices, 4, WHITE); 
   lists[current_count] = floor;
   current_count++;
   
