@@ -58,11 +58,12 @@ pixel_list_t* draw_circle(point_t center, int radius, color_t color, int thickne
 	}
 	
 	if (thickness > 1 && fill) {
+		// if the thickness is greater than 1 and we filled, then there's no need to draw two circles
 		return pixels;
 	}
 
 	if (thickness > 1) {
-		// then just plot another circle with radius + thickness and fill
+		// then just plot another circle with radius + thickness and fill in between
 		// it would be great if we could just recursively call, but sadly we have to do both circles at the same time so we can fill them in
 		int x1 = 0;
 		int y1 = radius;
