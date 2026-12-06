@@ -44,13 +44,14 @@ make run
 
 A QEMU window will appear and automatically boot into the OS.
 
-<img width="1335" height="1061" alt="Screenshot 2026-12-06 at 10 32 58 AM" src="https://github.com/user-attachments/assets/d327925d-7452-470e-a936-606179454384" />
+<img width="1335" alt="Screenshot 2026-12-06 at 10 32 58 AM" src="https://github.com/user-attachments/assets/d327925d-7452-470e-a936-606179454384" />
 
 ## Controls
 
 Click on the QEMU window so it captures keyboard input. To escape the QEMU window, press `Ctrl + Alt + G` (Windows/Linux) or `Control + Option + G` (macOS).
 
 Otherwise, the controls are pretty simple:
+
 - `Up Arrow` - Jump (and start the game)
 - `Down Arrow` - Crouch when standing, fall faster when mid-air
 - `Enter` - Restart the game
