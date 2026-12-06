@@ -94,15 +94,6 @@ void put_pixel_pre_packed(framebuffer_t *fb, point_t point, uint32_t color);
 void clear_screen(framebuffer_t *fb, color_t color);
 
 /*
-* A function to draw a provided list of pixels to the screen
-* 
-* @param fb - A pointer to the frame buffer
-* @param pixels - A list of pixel_ts
-* @param num_pixels - The length of the pixels list
-*/
-void draw_pixel_array(framebuffer_t *fb, pixel_list_t *pixels);
-
-/*
 * A function to draw a pixel_list_t with the origin shifted
 *
 * @param fb - A pointer to the frame buffer
@@ -119,13 +110,6 @@ void draw_pixel_array_at(framebuffer_t *fb, draw_item_t *item);
 * @param count - The number of items to be drawn
 */
 void draw_scene(framebuffer_t *fb, color_t background, draw_item_t *items, size_t count);
-
-/*
-* A helper function to clear a pixel_list_t
-* 
-* @param pixels - The pixel_list_t to clear
-*/
-void clear_pixel_array(pixel_list_t *pixels);
 
 /*
 * A helper function to add a pixel to a pixel_list_t

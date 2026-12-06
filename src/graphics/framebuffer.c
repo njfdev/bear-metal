@@ -56,7 +56,6 @@ void clear_screen(framebuffer_t *fb, color_t color) {
 			row_loc[x] = packed_color;
 		}
 	}
-
 }
 
 void draw_pixel_array_at(framebuffer_t *fb, draw_item_t *item) {
@@ -80,20 +79,11 @@ void draw_pixel_array_at(framebuffer_t *fb, draw_item_t *item) {
 	}
 }
 
-void draw_pixel_array(framebuffer_t *fb, pixel_list_t *pixels) {
-	draw_item_t item = (draw_item_t){.shape = pixels, .origin = (point_t){0, 0}};
-	draw_pixel_array_at(fb, &item); // just draw with origin at 0, 0
-}
-
 void draw_scene(framebuffer_t *fb, color_t background, draw_item_t *items, size_t count) {
 	clear_screen(fb, background);
 	for (int i = 0; i < count; i++) {
 		draw_pixel_array_at(fb, &(items[i]));
 	}
-}
-
-void clear_pixel_array(pixel_list_t *pixels) {
-	pixels->count = 0;
 }
 
 int add_pixel_to_array(pixel_list_t *pixels, point_t point, color_t color) {
