@@ -21,7 +21,7 @@ Begin by installing Homebrew and following the `Next steps:` instructions when i
 Then install the required packages using `brew`:
 
 ```
-brew install x86_64-elf-grub qemu xorriso mtools nasm i686-elf-gcc curl
+brew install x86_64-elf-grub qemu xorriso mtools nasm i686-elf-gcc
 ```
 
 ## Debian Linux/WSL (x86)
